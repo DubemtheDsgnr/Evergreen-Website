@@ -78,7 +78,7 @@ function card(p){
 // Header and footer, injected into every page
 (function(){
   const page = document.body.dataset.page || "";
-  const nav = [["home","/","Home"],["produce","/produce","Produce"],["farm","/#farm","Our farm"],["lease","/#lease","Lease land"],["contact","/contact","Contact"]];
+  const nav = [["home","/","Home"],["produce","/produce","Produce"],["farm","/farm","Our farm"],["lease","/#lease","Lease land"],["contact","/contact","Contact"]];
   const links = nav.map(([k,h,t]) => `<a href="${h}"${k === page ? ' class="on" aria-current="page"' : ""}>${t}</a>`).join("");
   const hd = document.getElementById("site-header");
   if (hd) hd.outerHTML = `<div class="ann">Orders are placed on WhatsApp. Farmland now available to lease, <a href="/#lease">ask about a plot</a>.</div>
@@ -96,7 +96,7 @@ function card(p){
   <div class="fcols">
     <div class="fbrand"><img src="/logo.png" alt="Evergreen Farms"><p>Evergreen Farms grows roses, lilies, vegetables and fruit in Grailland, Iju Hills. Nourished by nature.</p></div>
     <div><h4>Produce</h4><ul>${P.map(p => `<li><a href="/produce/${p.slug}">${p.n}</a></li>`).slice(0,4).join("")}<li><a href="/produce">All produce</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="/#farm">Our farm</a></li><li><a href="/#order">How to order</a></li><li><a href="/#lease">Lease farmland</a></li><li><a href="/contact">Contact us</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/farm">Our farm</a></li><li><a href="/farm#gallery">Gallery</a></li><li><a href="/#order">How to order</a></li><li><a href="/#lease">Lease farmland</a></li><li><a href="/contact">Contact us</a></li></ul></div>
     <div><h4>Contact</h4><ul><li>Grailland, Iju Hills</li><li><a class="wa-link" data-msg="Hello Evergreen Farms!" href="#" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="/contact#visit">Visit the farm</a></li></ul></div>
   </div>
   <div class="fbot"><span>© 2026 Evergreen Farms. All rights reserved.</span><span>Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · Videos from <a href="https://mixkit.co" target="_blank" rel="noopener">Mixkit</a></span></div>

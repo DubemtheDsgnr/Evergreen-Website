@@ -8,7 +8,8 @@ Static site deployed on Vercel.
 - `/` home (`index.html`)
 - `/produce` all produce (`produce.html`)
 - `/produce/<slug>` product detail, e.g. `/produce/roses` (`product.html`, routed in `vercel.json`)
-- `/contact` contact us (`contact.html`)
+- `/farm` our farm, greenhouses and gallery (`farm.html`)
+- `/contact` contact us with map (`contact.html`)
 
 ## Editing
 Shared header, footer, product data and helpers live in `assets/site.js`; shared styles in `assets/site.css`.

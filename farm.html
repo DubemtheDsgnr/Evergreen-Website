@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our farm | Evergreen Farms</title>
+<meta name="description" content="Evergreen Farms is a working farm in Grailland, Iju Hills with 5–6 greenhouses, farm beds and open fields growing roses, lilies, vegetables and fruit. See the gallery.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.fhero{position:relative;min-height:min(62vh,560px);display:flex;align-items:flex-end;color:#fff;background:#0f2415;overflow:hidden}
+.fhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 22s ease-out forwards}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.fhero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,11,.8),rgba(8,20,11,.3) 60%,rgba(8,20,11,.1)),linear-gradient(0deg,rgba(8,20,11,.6),transparent 50%)}
+.fhero .in{position:relative;z-index:1;width:100%}
+.fhero .crumbs,.fhero .crumbs a{color:rgba(255,255,255,.85)}
+.fhero h1{color:#fff;font-size:clamp(44px,6vw,80px);letter-spacing:-.035em;margin:0 0 14px}
+.fhero h1 em{color:#c6e8a4}
+.fhero p{font-size:18px;max-width:52ch;color:rgba(255,255,255,.88);margin:0}
+
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.intro p{color:var(--soft);font-size:17px}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.stats div{background:var(--mint);border-radius:18px;padding:22px}
+.stats b{display:block;font:400 clamp(34px,4vw,46px)/1 Fraunces,serif;color:var(--green);letter-spacing:-.03em;margin-bottom:6px}
+.stats span{font-size:14.5px;color:var(--soft)}
+
+.gh{background:var(--cream)}
+.ghgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:12px}
+.mosaic figure{margin:0;border-radius:18px;overflow:hidden;background:var(--mint);position:relative;cursor:zoom-in}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic figure:nth-child(4){grid-column:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mosaic figure:hover img{transform:scale(1.06)}
+.ticks{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/13px no-repeat}
+
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.zone{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.zone .zi{height:190px;position:relative;background:var(--mint)}
+.zone .zi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zone .zb{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
+.zone p{color:var(--soft);font-size:15px}
+.zone .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.zone .chips a{background:var(--mint);color:var(--green);text-decoration:none;font-weight:600;font-size:13.5px;border-radius:999px;padding:5px 12px}
+.zone .chips a:hover{background:var(--green);color:#fff}
+
+.gal{background:var(--white)}
+.gfil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.gfil button{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 14.5px Figtree,sans-serif;cursor:pointer}
+.gfil button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.masonry{columns:4 240px;column-gap:14px}
+.masonry figure{break-inside:avoid;margin:0 0 14px;border-radius:16px;overflow:hidden;position:relative;background:var(--mint);cursor:zoom-in}
+.masonry img{width:100%;height:auto;display:block;transition:transform .6s}
+.masonry figure:hover img{transform:scale(1.05)}
+.masonry figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:#fff;font-size:14px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .3s}
+.masonry figure:hover figcaption,.masonry figure:focus-visible figcaption{opacity:1}
+@media(hover:none){.masonry figcaption{opacity:1}}
+
+.lb{position:fixed;inset:0;z-index:80;background:rgba(6,12,8,.94);display:none;align-items:center;justify-content:center;padding:60px 16px}
+.lb.open{display:flex}
+.lb img{max-width:min(1200px,100%);max-height:100%;border-radius:12px;object-fit:contain}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;margin:0;font-size:15px}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.26)}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%;transform:translateY(-50%)}.lb .nx{right:14px;top:50%;transform:translateY(-50%)}
+
+.cta2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.cta2>div{border-radius:24px;padding:clamp(24px,3.5vw,38px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.cta2 .a{background:var(--green);color:#fff}.cta2 .a h2{color:#fff}.cta2 .a p{color:rgba(255,255,255,.82)}
+.cta2 .b{background:var(--mint)}.cta2 .b p{color:var(--soft)}
+.cta2 h2{font-size:clamp(26px,3vw,34px);margin:0}
+.cta2 p{margin:0 0 14px}
+@media(max-width:900px){.intro,.ghgrid,.cta2{grid-template-columns:minmax(0,1fr)}.zones{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="farm">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M20 3c-9 0-15 4-15 11 0 2 .6 3.7 1.6 5L4 21.6 5.4 23 8 20.4C9.3 21.4 11 22 13 22c7 0 9-8 7-19ZM9.5 17.9 15 12.4l-1.4-1.4-5.5 5.5A5.6 5.6 0 0 1 7 14c0-5 4-8 11-9 1 7-.6 15-5 15-1.4 0-2.5-.4-3.5-1.1Z"/></symbol>
+</svg>
+<div id="site-header"></div>
+
+<section class="band fhero">
+  <img src="https://images.unsplash.com/photo-1772907952251-09e722aafa6a?auto=format&fit=crop&w=2000&q=80" alt="Inside a greenhouse full of green plants and flowers" fetchpriority="high">
+  <div class="in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Our farm</span></nav>
+    <h1>Our farm on the hills of <em>Iju.</em></h1>
+    <p>Greenhouses, farm beds and open fields in Grailland, Iju Hills, where we grow flowers, vegetables and fruit, and lease land to other farmers.</p>
+  </div>
+</section>
+
+<section class="band"><div class="in intro">
+  <div>
+    <span class="kicker"><svg><use href="#leaf"/></svg>About Evergreen Farms</span>
+    <h2>A working farm, nourished by nature</h2>
+    <p>Evergreen Farms sits on the hills of Grailland, Iju. Across our land we grow roses and lilies for bouquets and events, everyday kitchen vegetables like green vegetables, okra, pepper and habanero, and sweet pineapples and oranges.</p>
+    <p>Our official office is right on the farm, so you can visit, collect an order or talk to us about leasing a plot of your own. Every order is placed and confirmed personally on WhatsApp.</p>
+    <a class="pill dark" href="/produce" style="margin-top:6px">See what we grow</a>
+  </div>
+  <div class="stats">
+    <div><b>5–6</b><span>Greenhouses for flowers and young plants</span></div>
+    <div><b>8</b><span>Crops across flowers, vegetables and fruit</span></div>
+    <div><b>On site</b><span>Our official office is on the farm</span></div>
+    <div><b>Land</b><span>Plots available to lease</span></div>
+  </div>
+</div></section>
+
+<section class="band gh"><div class="in ghgrid">
+  <div class="mosaic" id="mosaic"></div>
+  <div>
+    <span class="kicker"><svg><use href="#leaf"/></svg>Our greenhouses</span>
+    <h2>Five to six greenhouses on the farm</h2>
+    <p class="lead">Our greenhouses shelter delicate crops from harsh sun and heavy rain, so flowers come out clean and young plants get a strong start.</p>
+    <ul class="ticks">
+      <li>Roses and lilies grown for bouquets, events and gifts</li>
+      <li>Young plants raised under cover before planting out</li>
+      <li>Steady growing conditions through the dry and rainy seasons</li>
+    </ul>
+    <a class="pill ghost" href="#gallery">View the gallery</a>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="head"><div><span class="kicker"><svg><use href="#leaf"/></svg>Around the farm</span><h2 style="margin:0">What grows where</h2></div><p class="lead">From the greenhouses to the open fields, each part of the farm has its own crops.</p></div>
+  <div class="zones" id="zones"></div>
+</div></section>
+
+<section class="band gal" id="gallery" style="background:var(--cream)"><div class="in">
+  <div class="head"><div><span class="kicker"><svg><use href="#leaf"/></svg>Gallery</span><h2 style="margin:0">Life on the farm</h2></div><p class="lead">Greenhouses, flowers, fresh produce and the fields around them. Tap any photo to see it larger.</p></div>
+  <div class="gfil" id="gfil" role="group" aria-label="Filter gallery"></div>
+  <div class="masonry" id="masonry"></div>
+</div></section>
+
+<section class="band"><div class="in cta2">
+  <div class="a"><h2>Come and visit</h2><p>Our office is on the farm. Message us first so someone is ready to show you around.</p><a class="pill rosebtn wa-link" data-msg="Hello Evergreen Farms! I'd like to visit the farm. When is a good time?" href="#" target="_blank" rel="noopener" style="background:#fff;color:var(--green)">Plan a visit</a></div>
+  <div class="b"><h2>Farm your own plot</h2><p>We lease portions of our land by the season or by the year.</p><a class="pill dark" href="/#lease">Ask about leasing</a></div>
+</div></section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" id="lbX" aria-label="Close">×</button><button class="pv" id="lbP" aria-label="Previous photo">‹</button><img id="lbImg" alt=""><button class="nx" id="lbN" aria-label="Next photo">›</button><p id="lbCap"></p></div>
+
+<div id="site-footer"></div>
+<script src="/assets/site.js"></script>
+<script>
+{
+// Gallery photos (Unsplash ids). c = category.
+const G = [
+ {id:"1708796705570-33fd29ef67d0", c:"Greenhouses", t:"Rows of plants under the greenhouse roof"},
+ {id:"1610087966245-332d5a0ccedb", c:"Greenhouses", t:"Plants growing in greenhouse rows"},
+ {id:"1772907952251-09e722aafa6a", c:"Greenhouses", t:"Plants and flowers inside a greenhouse"},
+ {id:"1623136299195-570a06bdae6b", c:"Greenhouses", t:"Green plants under cover"},
+ {id:"1761839257946-4616bcfafec7", c:"Greenhouses", t:"Tending plants in the greenhouse"},
+ {id:"1629730538660-2d5d2a0c8e98", c:"Greenhouses", t:"Flowers growing under the greenhouse roof"},
+ {id:"1748435214446-c7dc4a42d58d", c:"Greenhouses", t:"Young plants getting a strong start"},
+ {id:"1705113388583-16c2a9750103", c:"Greenhouses", t:"Morning sun through the greenhouse"},
+ {id:"1760661829532-4822e399abed", c:"Greenhouses", t:"A greenhouse glowing at dusk"},
+ {id:"1494972308805-463bc619d34e", c:"Flowers", t:"Roses"},
+ {id:"1559779080-6970e0186790", c:"Flowers", t:"A red rose in bloom"},
+ {id:"1582758054019-6e219958f733", c:"Flowers", t:"Roses in the garden"},
+ {id:"1486102515046-44130769cb25", c:"Flowers", t:"Lilies"},
+ {id:"1775338144565-b7fc4ac80fb6", c:"Flowers", t:"White lilies"},
+ {id:"1629730598431-56b24d711977", c:"Flowers", t:"Flowers in the greenhouse"},
+ {id:"1692011435130-c95a0d94224b", c:"Produce", t:"Freshly picked greens"},
+ {id:"1759860002366-0d8dd828742c", c:"Produce", t:"Okra on the plant"},
+ {id:"1425543103986-22abb7d7e8d2", c:"Produce", t:"Okra"},
+ {id:"1707857204225-b526447975ab", c:"Produce", t:"Red pepper"},
+ {id:"1697623847028-b10b40a093dd", c:"Produce", t:"Habanero on the plant"},
+ {id:"1649960861739-113b8588eaf8", c:"Produce", t:"Pineapple growing"},
+ {id:"1579169326371-ccb4e63f7889", c:"Produce", t:"Oranges on the tree"},
+ {id:"1765052293637-1dced17e0095", c:"Fields", t:"Crops on the hillside"},
+ {id:"1592650938062-c4cc6ab48951", c:"Fields", t:"Green fields and hills"},
+ {id:"1760428973047-4865c15e0c1b", c:"Fields", t:"Rolling green hills"},
+ {id:"1696963601946-606189e0851c", c:"Fields", t:"A green hill"}
+];
+
+// Greenhouse mosaic
+const MZ = [0,2,1,7,4];
+document.getElementById("mosaic").innerHTML = MZ.map(i=>`<figure data-g="${i}" tabindex="0"><img loading="lazy" src="${U(G[i].id,900)}" alt="${esc(G[i].t)}"></figure>`).join("");
+
+// Zones
+const Z = [
+ {t:"Greenhouses", img:"1610087966245-332d5a0ccedb", d:"Roses, lilies and young plants grow under cover, protected from harsh sun and heavy rain.", w:"Greenhouse"},
+ {t:"Farm beds", img:"1759860002366-0d8dd828742c", d:"Leafy greens, okra, pepper and habanero for everyday cooking, picked fresh.", w:"Farm beds"},
+ {t:"Open fields", img:"1765052293637-1dced17e0095", d:"Pineapples and orange trees grow in the open fields on the hillside.", w:"Open field"}
+];
+document.getElementById("zones").innerHTML = Z.map(z=>`<div class="zone"><div class="zi"><img loading="lazy" src="${U(z.img,800)}" alt="${esc(z.t)}"></div><div class="zb"><h3>${z.t}</h3><p>${z.d}</p><div class="chips">${P.filter(p=>p.where===z.w).map(p=>`<a href="/produce/${p.slug}">${esc(p.n)}</a>`).join("")}</div></div></div>`).join("");
+
+// Gallery with filters
+const cats = ["All","Greenhouses","Flowers","Produce","Fields"];
+const gf = document.getElementById("gfil"), ms = document.getElementById("masonry");
+let shown = [];
+function draw(c){
+  gf.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.c===c)));
+  shown = G.map((g,i)=>i).filter(i=>c==="All"||G[i].c===c);
+  ms.innerHTML = shown.map(i=>`<figure data-g="${i}" tabindex="0"><img loading="lazy" src="${U(G[i].id,800)}" alt="${esc(G[i].t)}"><figcaption>${esc(G[i].t)}</figcaption></figure>`).join("");
+  ms.querySelectorAll("img").forEach(im=>im.addEventListener("error",()=>im.closest("figure").remove()));
+}
+gf.innerHTML = cats.map(c=>`<button data-c="${c}">${c}${c==="All"?"":" <span style='opacity:.6'>"+G.filter(g=>g.c===c).length+"</span>"}</button>`).join("");
+gf.addEventListener("click", e=>{ const b = e.target.closest("button"); if(b) draw(b.dataset.c); });
+draw("All");
+
+// Lightbox
+const lb = document.getElementById("lb"), li = document.getElementById("lbImg"), lc = document.getElementById("lbCap");
+let list = [], pos = 0;
+function open(i, from){ list = from; pos = Math.max(0, list.indexOf(i)); show(); lb.classList.add("open"); document.getElementById("lbX").focus(); }
+function show(){ const g = G[list[pos]]; li.src = U(g.id,1600); li.alt = g.t; lc.textContent = g.t + " · " + (pos+1) + " of " + list.length; }
+function step(d){ pos = (pos + d + list.length) % list.length; show(); }
+function close(){ lb.classList.remove("open"); li.removeAttribute("src"); }
+document.addEventListener("click", e=>{
+  const f = e.target.closest("figure[data-g]"); if(!f) return;
+  const i = +f.dataset.g;
+  open(i, f.closest("#mosaic") ? MZ : shown);
+});
+document.addEventListener("keydown", e=>{
+  const f = e.target.closest && e.target.closest("figure[data-g]");
+  if(f && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); f.click(); return; }
+  if(!lb.classList.contains("open")) return;
+  if(e.key==="Escape") close(); if(e.key==="ArrowRight") step(1); if(e.key==="ArrowLeft") step(-1);
+});
+document.getElementById("lbX").addEventListener("click", close);
+document.getElementById("lbP").addEventListener("click", e=>{ e.stopPropagation(); step(-1); });
+document.getElementById("lbN").addEventListener("click", e=>{ e.stopPropagation(); step(1); });
+lb.addEventListener("click", e=>{ if(e.target===lb) close(); });
+fillWa();
+}
+</script>
+</body>
+</html>
