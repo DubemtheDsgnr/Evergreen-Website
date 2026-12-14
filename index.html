@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evergreen Farms | Grailland, Iju Hills</title>
+<meta name="description" content="Evergreen Farms grows roses, lilies, green vegetables, okra, pepper, habanero, pineapple and oranges in Grailland, Iju Hills. Order on WhatsApp or lease farmland.">
+<meta property="og:title" content="Evergreen Farms">
+<meta property="og:description" content="Roses, lilies and fresh produce from Grailland, Iju Hills. Order on WhatsApp.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--tint:#f5f8f1;--ink:#17231a;--soft:#5b665d;--line:#e4e9e0;--green:#1f5a26;--leaf:#5f9a3a;--rose:#c8456b;--wa:#1fa855}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .45em;color:var(--ink)}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,20px)}
+.in{max-width:1200px;margin-inline:auto}
+.eyebrow{font-weight:600;color:var(--leaf);margin-bottom:10px;font-size:15px}
+.lead{font-size:18px;color:var(--soft);max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:10px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font:600 15.5px Inter,sans-serif;transition:background .2s,border-color .2s,color .2s}
+.wa{background:var(--wa);color:#fff}.wa:hover{background:#178a45}
+.pri{background:var(--green);color:#fff}.pri:hover{background:#174a1d}
+.sec{border-color:var(--line);color:var(--ink);background:#fff}.sec:hover{border-color:var(--green);color:var(--green)}
+.wa svg{width:19px;height:19px;flex:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9cc77a;outline-offset:2px}
+.photo{border-radius:18px;overflow:hidden;background:var(--tint)}
+.photo img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol></svg>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:28px;padding:10px 0;max-width:1200px}
+header{padding-inline:max(5vw,20px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-right:auto}
+.brand img{width:58px;height:auto}
+.brand b{font:400 21px Marcellus,serif;color:var(--green)}
+header nav{display:flex;gap:26px}
+header nav a{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px}
+header nav a:hover{color:var(--green)}
+@media(max-width:900px){header nav{display:none}}
+@media(max-width:440px){.brand b{display:none}header .wa span{display:none}header .wa{padding:0 14px}}
+</style>
+<header><div class="in">
+  <a class="brand" href="#top"><img src="logo.png" alt="Evergreen Farms logo"><b>Evergreen Farms</b></a>
+  <nav aria-label="Main"><a href="#produce">Produce</a><a href="#order">Ordering</a><a href="#greenhouses">Greenhouses</a><a href="#lease">Lease land</a><a href="#visit">Contact</a></nav>
+  <a class="btn wa wa-link" data-msg="Hello Evergreen Farms! I'd like to place an order." href="#" target="_blank" rel="noopener" aria-label="Order on WhatsApp"><svg><use href="#wa"/></svg><span>Order on WhatsApp</span></a>
+</div></header>
+
+<style>
+.hero{padding-top:clamp(36px,5vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,5.2vw,62px);line-height:1.04}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pin{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--tint);color:var(--green);font-weight:600;font-size:14px;margin-bottom:22px}
+.hero .photo{aspect-ratio:5/6;position:relative}
+.tag{position:absolute;left:18px;bottom:18px;right:18px;max-width:330px;background:rgba(255,255,255,.95);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.tag img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.tag b{display:block;font-size:15px}.tag span{font-size:13.5px;color:var(--soft)}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .photo{aspect-ratio:4/3}}
+</style>
+<section class="band hero" id="top"><div class="in">
+  <div>
+    <div class="pin"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Grailland, Iju Hills</div>
+    <h1>Roses, lilies and fresh produce, grown with care.</h1>
+    <p class="lead">Evergreen Farms grows flowers, vegetables and fruit across our greenhouses and open fields. Choose what you need and place your order in a quick WhatsApp chat.</p>
+    <div class="acts">
+      <a class="btn pri" href="#produce">View our produce</a>
+      <a class="btn sec" href="#lease">Lease farmland</a>
+    </div>
+  </div>
+  <div class="photo">
+    <img src="https://images.unsplash.com/photo-1708796705570-33fd29ef67d0?auto=format&fit=crop&w=1200&q=80" alt="Rows of healthy plants inside a large greenhouse" fetchpriority="high">
+    <div class="tag"><img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=200&q=70" alt=""><div><b>Fresh-cut roses</b><span>Grown in our greenhouses</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.facts{background:var(--tint);padding-block:36px}
+.facts .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.facts div{border-left:2px solid #cfdcc5;padding-left:18px}
+.facts b{display:block;font:400 clamp(26px,3vw,34px) Marcellus,serif;color:var(--green);line-height:1.2}
+.facts span{font-size:14.5px;color:var(--soft)}
+@media(max-width:820px){.facts .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band facts" aria-label="At a glance"><div class="in">
+  <div><b>5–6</b><span>Greenhouses</span></div>
+  <div><b>8 crops</b><span>Flowers, vegetables and fruit</span></div>
+  <div><b>Farmland</b><span>Available to lease</span></div>
+  <div><b>On-site office</b><span>Grailland, Iju Hills</span></div>
+</div></section>
+
+<style>
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;background:var(--tint);padding:5px;border-radius:12px}
+.tabs button{min-height:40px;padding:0 16px;border-radius:8px;border:0;background:transparent;color:var(--soft);font:600 14.5px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--green);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 14px 34px rgba(23,35,26,.08);transform:translateY(-2px)}
+.card .photo{border-radius:0;aspect-ratio:4/3}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.kind{font-size:13px;font-weight:600;color:var(--leaf);margin-bottom:4px}
+.card h3{margin-bottom:6px}
+.card p{font-size:14.5px;color:var(--soft);flex:1;margin-bottom:16px}
+.add{display:flex;align-items:center;gap:8px}
+.add button{min-height:44px;border-radius:10px;font:600 14.5px Inter,sans-serif;cursor:pointer}
+.add .plus{flex:1;background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.add .plus:hover{background:var(--tint)}
+.add .on{flex:1;background:var(--green);color:#fff;border:1.5px solid var(--green)}
+.add .q{width:44px;background:var(--tint);border:0;color:var(--ink);font-size:19px}
+.add output{min-width:24px;text-align:center;font-weight:700}
+</style>
+<section class="band" id="produce"><div class="in">
+  <div class="ph">
+    <div><div class="eyebrow">Our produce</div><h2>What we grow</h2><p class="lead" style="margin:0">Add items to your basket and we'll open WhatsApp with your order already written out.</p></div>
+    <div class="tabs" role="group" aria-label="Filter produce">
+      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="Flowers">Flowers</button><button aria-pressed="false" data-f="Vegetables">Vegetables</button><button aria-pressed="false" data-f="Fruit">Fruit</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#order{background:var(--tint)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.step{background:#fff;border-radius:16px;padding:28px;border:1px solid var(--line)}
+.step i{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--tint);color:var(--green);margin-bottom:18px}
+.step i svg{width:24px;height:24px}
+.step p{color:var(--soft);margin:0;font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="order"><div class="in">
+  <div class="eyebrow">Ordering</div>
+  <h2>Order in a simple WhatsApp chat</h2>
+  <p class="lead">No accounts and no checkout pages. You speak directly with someone from the farm.</p>
+  <div class="steps">
+    <div class="step"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-1.5 10h-11z"/><path d="M9 9l3-5 3 5"/></svg></i><h3>Choose your produce</h3><p>Add flowers, vegetables or fruit to your basket, or simply message us with what you need.</p></div>
+    <div class="step"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></i><h3>Send it on WhatsApp</h3><p>Your order opens in WhatsApp, ready to send. We reply to confirm availability, quantities and price.</p></div>
+    <div class="step"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><h3>Collect your order</h3><p>Pick up from the farm in Grailland, Iju Hills, or ask about delivery in the chat.</p></div>
+  </div>
+</div></section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.split .photo{aspect-ratio:4/3.4}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;color:var(--ink)}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f5a26' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="greenhouses"><div class="in split">
+  <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1610087966245-332d5a0ccedb?auto=format&fit=crop&w=1200&q=80" alt="Plants growing in rows inside a greenhouse"></div>
+  <div>
+    <div class="eyebrow">Greenhouses</div>
+    <h2>Five to six greenhouses on the farm</h2>
+    <p class="lead">Our greenhouses shelter roses, lilies and young plants from harsh sun and heavy rain, so blooms come out clean and crops grow steadily through the year.</p>
+    <ul class="ticks">
+      <li>Roses and lilies for bouquets, events and gifts</li>
+      <li>Pepper and habanero for everyday cooking</li>
+      <li>Green vegetables and okra, picked fresh</li>
+      <li>Pineapples and oranges from our fields</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+#lease{background:var(--tint)}
+.lease{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.lease .photo{aspect-ratio:16/9;margin:24px 0}
+.perks{display:grid;gap:16px}
+.perks div{display:flex;gap:14px}
+.perks b{display:block}
+.perks p{margin:0;color:var(--soft);font-size:15px}
+.perks svg{flex:none;width:22px;height:22px;color:var(--green);margin-top:2px}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px);display:grid;gap:16px;box-shadow:0 14px 40px rgba(23,35,26,.06)}
+label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--leaf)}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+form small{color:var(--soft);font-size:13px}
+@media(max-width:860px){.lease{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="lease"><div class="in lease">
+  <div>
+    <div class="eyebrow">Lease farmland</div>
+    <h2>Farm your own plot with us</h2>
+    <p class="lead">Evergreen Farms leases portions of our land in Grailland, Iju Hills. You farm the plot and pay for the lease on agreed terms.</p>
+    <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1765052293637-1dced17e0095?auto=format&fit=crop&w=1200&q=80" alt="Crops growing on a sunny hillside field"></div>
+    <div class="perks">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 20h18M5 20c1-6 4-9 7-9s6 3 7 9M12 11V4"/></svg><div><b>Choose your size</b><p>From a small plot for a family garden to larger portions for commercial crops.</p></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><div><b>Flexible terms</b><p>Lease for a season or by the year, depending on your crop.</p></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg><div><b>See the land first</b><p>Visit the farm and walk the plots before you decide.</p></div></div>
+    </div>
+  </div>
+  <form id="leaseForm">
+    <h3>Ask about a plot</h3>
+    <label for="lName">Full name<input id="lName" autocomplete="name"></label>
+    <div class="two">
+      <label for="lSize">Land size<select id="lSize"><option>Quarter plot</option><option>Half plot</option><option selected>One plot</option><option>More than one plot</option><option>Not sure yet</option></select></label>
+      <label for="lTerm">Lease length<select id="lTerm"><option>One season</option><option selected>One year</option><option>Two years or more</option><option>Not sure yet</option></select></label>
+    </div>
+    <label for="lCrop">What would you like to grow?<input id="lCrop" placeholder="For example, maize and tomatoes"></label>
+    <label for="lNote">Additional details<textarea id="lNote" placeholder="Preferred start date, questions about water or access"></textarea></label>
+    <a class="btn wa" id="leaseBtn" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Send enquiry on WhatsApp</a>
+    <small>This opens WhatsApp with your enquiry written out. Nothing is sent until you press send.</small>
+  </form>
+</div></section>
+
+<style>
+.cta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:center}
+.info{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,32px);display:grid;gap:18px}
+.info dt{font-size:13.5px;font-weight:600;color:var(--leaf)}
+.info dd{margin:2px 0 0}
+@media(max-width:860px){.cta{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="visit"><div class="in cta">
+  <div>
+    <div class="eyebrow">Contact</div>
+    <h2>Visit our office on the farm</h2>
+    <p class="lead">Our official office is on the farm in Grailland, Iju Hills. Come to see the greenhouses, collect an order or discuss leasing land. Please message us before you visit.</p>
+    <a class="btn wa wa-link" data-msg="Hello Evergreen Farms! I'd like to visit the farm. When is a good time?" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Plan a visit</a>
+  </div>
+  <dl class="info">
+    <div><dt>Location</dt><dd>Evergreen Farms, Grailland, Iju Hills</dd></div>
+    <div><dt>Orders</dt><dd>Placed and confirmed on WhatsApp</dd></div>
+    <div><dt>Produce</dt><dd>Roses, lilies, green vegetables, okra, pepper, habanero, pineapple and oranges</dd></div>
+    <div><dt>Farmland</dt><dd>Plots available to lease</dd></div>
+  </dl>
+</div></section>
+
+<style>
+footer{background:var(--green);color:#e8efe3;padding-bottom:120px}
+footer .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center}
+footer img{width:96px;background:#fff;border-radius:50%;padding:6px}
+footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer a{color:#e8efe3;text-decoration:none}footer a:hover{text-decoration:underline}
+footer p{margin:0;font-size:14px;color:#bcd0b4}
+@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band"><div class="in">
+  <img src="logo.png" alt="Evergreen Farms">
+  <nav aria-label="Footer"><a href="#produce">Produce</a><a href="#order">Ordering</a><a href="#greenhouses">Greenhouses</a><a href="#lease">Lease land</a><a href="#visit">Contact</a></nav>
+  <div><p>© 2026 Evergreen Farms</p><p>Grailland, Iju Hills · Nourished by nature</p><p>Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p></div>
+</div></footer>
+
+<style>
+.basket{position:fixed;left:50%;bottom:16px;transform:translate(-50%,150%);z-index:30;width:min(620px,calc(100% - 24px));background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 50px rgba(23,35,26,.18);transition:transform .35s}
+.basket.show{transform:translate(-50%,0)}
+.basket div{flex:1;line-height:1.35}
+.basket b{display:block;font-size:15.5px}
+.basket span{font-size:13.5px;color:var(--soft);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.basket .clear{background:transparent;border:0;color:var(--soft);font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0 8px}
+@media(max-width:480px){.basket .clear{display:none}}
+</style>
+<div class="basket" id="basket" aria-live="polite">
+  <div><b id="bCount"></b><span id="bList"></span></div>
+  <button class="clear" id="bClear" type="button">Clear</button>
+  <a class="btn wa" id="bSend" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Send order</a>
+</div>
+
+<script>
+{
+// The farm's WhatsApp number, international format, digits only, e.g. "2348012345678".
+// Left empty, WhatsApp opens and asks the customer to choose a contact.
+const WA = "";
+const wa = m => "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+const U = (id, w) => "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + (w||700) + "&q=75";
+
+const P = [
+ {id:"rose",n:"Roses",k:"Flowers",t:"Fresh-cut stems for bouquets, events and gifts.",img:"1494972308805-463bc619d34e",alt:"Red roses"},
+ {id:"lily",n:"Lilies",k:"Flowers",t:"Elegant, fragrant blooms grown in our greenhouses.",img:"1486102515046-44130769cb25",alt:"White lily flower"},
+ {id:"greens",n:"Green vegetables",k:"Vegetables",t:"Tender leafy greens for soups, stews and salads.",img:"1692011435130-c95a0d94224b",alt:"Hands holding a bunch of green leafy vegetables"},
+ {id:"okra",n:"Okra",k:"Vegetables",t:"Young, crisp pods, ideal for okra soup and stews.",img:"1425543103986-22abb7d7e8d2",alt:"Okra in a white bowl"},
+ {id:"pepper",n:"Pepper",k:"Vegetables",t:"Bright red pepper for stews, sauces and everyday cooking.",img:"1599986937504-92aa9b0d2fac",alt:"Red and green chili peppers"},
+ {id:"habanero",n:"Habanero",k:"Vegetables",t:"Fragrant, fiery habanero (ata rodo) for real heat.",img:"1697623847028-b10b40a093dd",alt:"Orange habanero peppers on the plant"},
+ {id:"pineapple",n:"Pineapple",k:"Fruit",t:"Sweet, juicy pineapples from our fields.",img:"1649960861739-113b8588eaf8",alt:"Pineapple growing on the plant"},
+ {id:"orange",n:"Oranges",k:"Fruit",t:"Juicy oranges, great for juicing or snacking.",img:"1579169326371-ccb4e63f7889",alt:"Oranges on the tree"}
+];
+
+const B = {};
+const grid = document.getElementById("grid");
+let filter = "all";
+
+function card(p){
+  const q = B[p.id]||0;
+  const ctl = q
+    ? `<button class="q" data-d="-1" data-id="${p.id}" aria-label="Remove one ${p.n}">−</button><output>${q}</output><button class="q" data-d="1" data-id="${p.id}" aria-label="Add one ${p.n}">+</button><button class="on" data-d="0" data-id="${p.id}" tabindex="-1">In basket</button>`
+    : `<button class="plus" data-d="1" data-id="${p.id}">Add to basket</button>`;
+  return `<article class="card"><div class="photo"><img loading="lazy" src="${U(p.img)}" alt="${p.alt}"></div><div class="body"><div class="kind">${p.k}</div><h3>${p.n}</h3><p>${p.t}</p><div class="add">${ctl}</div></div></article>`;
+}
+function render(){
+  grid.innerHTML = P.filter(p=>filter==="all"||p.k===filter).map(card).join("");
+  const items = P.filter(p=>B[p.id]);
+  const n = items.reduce((s,p)=>s+B[p.id],0);
+  document.getElementById("basket").classList.toggle("show", n>0);
+  document.getElementById("bCount").textContent = n + (n===1?" item":" items") + " in your basket";
+  document.getElementById("bList").textContent = items.map(p=>B[p.id]+" × "+p.n).join(", ");
+  document.getElementById("bSend").href = wa("Hello Evergreen Farms! I'd like to order:\n" + items.map(p=>"• "+p.n+" × "+B[p.id]).join("\n") + "\n\nPlease confirm availability and the total. Thank you!");
+}
+grid.addEventListener("click", e=>{
+  const b = e.target.closest("button[data-id]"); if(!b) return;
+  const d = +b.dataset.d; if(!d) return;
+  const v = (B[b.dataset.id]||0) + d;
+  if(v>0) B[b.dataset.id] = v; else delete B[b.dataset.id];
+  render();
+});
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  filter = b.dataset.f;
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
+  render();
+}));
+document.getElementById("bClear").addEventListener("click",()=>{for(const k in B) delete B[k]; render();});
+document.querySelectorAll(".wa-link").forEach(a=>a.href = wa(a.dataset.msg));
+
+const lf = ["lName","lSize","lTerm","lCrop","lNote"].map(id=>document.getElementById(id));
+const lb = document.getElementById("leaseBtn");
+function lease(){
+  const [n,s,t,c,o] = lf.map(x=>x.value.trim());
+  lb.href = wa("Hello Evergreen Farms! I'm interested in leasing land." + (n?"\nName: "+n:"") + "\nLand size: "+s + "\nLease length: "+t + (c?"\nI'd like to grow: "+c:"") + (o?"\nDetails: "+o:""));
+}
+lf.forEach(x=>x.addEventListener("input",lease));
+document.getElementById("leaseForm").addEventListener("submit",e=>e.preventDefault());
+lease();
+render();
+}
+</script>
+</body>
+</html>
