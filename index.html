@@ -76,7 +76,20 @@ header nav a:hover{color:var(--green)}
 
 <style>
 .hero{position:relative;min-height:min(84vh,740px);display:flex;align-items:flex-end;color:#fff;background:var(--green);overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel{position:absolute;inset:0}
+.reel video{opacity:0;transition:opacity 1.4s ease}
+.reel video.on{opacity:1}
+.hero::after{z-index:0}
+.now{position:absolute;z-index:2;right:max(4vw,20px);top:24px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.now b{font:italic 400 17px Fraunces,serif;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px}
+.bars{display:flex;gap:6px}
+.bars button{width:34px;height:20px;padding:8px 0;border:0;background:transparent;cursor:pointer}
+.bars button i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars button i::after{content:"";display:block;height:100%;width:0;background:#fff}
+.bars button.on i::after{animation:fill var(--d,7s) linear forwards}
+.bars button.done i::after{width:100%}
+@keyframes fill{to{width:100%}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,30,19,.1) 0%,rgba(14,30,19,.3) 45%,rgba(14,30,19,.85) 100%)}
 .hero .in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
 .hero h1{font-size:clamp(50px,7.6vw,100px);letter-spacing:-.035em;line-height:.96;margin:0;color:#fff}
@@ -89,6 +102,8 @@ header nav a:hover{color:var(--green)}
 </style>
 <section class="band hero" id="top">
   <img src="https://images.unsplash.com/photo-1708796705570-33fd29ef67d0?auto=format&fit=crop&w=2000&q=80" alt="Rows of plants growing inside a greenhouse" fetchpriority="high">
+  <div class="reel" id="reel" aria-hidden="true"></div>
+  <div class="now" id="now" hidden><b id="nowName"></b><div class="bars" id="bars"></div></div>
   <div class="in">
     <div><div class="where"><svg><use href="#pin"/></svg>Grailland, Iju Hills</div><h1>Grown on the hills of <em>Iju.</em></h1></div>
     <div>
@@ -307,7 +322,7 @@ footer li a:hover{color:#fff}
     <div><h4>Company</h4><ul><li><a href="#farm">Our farm</a></li><li><a href="#order">How to order</a></li><li><a href="#lease">Lease farmland</a></li></ul></div>
     <div><h4>Contact</h4><ul><li>Grailland, Iju Hills</li><li><a class="wa-link" data-msg="Hello Evergreen Farms!" href="#" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="#contact">Visit the farm</a></li></ul></div>
   </div>
-  <div class="fbot"><span>© 2026 Evergreen Farms. All rights reserved.</span><span>Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></div>
+  <div class="fbot"><span>© 2026 Evergreen Farms. All rights reserved.</span><span>Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · Videos from <a href="https://mixkit.co" target="_blank" rel="noopener">Mixkit</a></span></div>
 </div></footer>
 
 <style>
@@ -401,6 +416,55 @@ lf.forEach(x=>x.addEventListener("input",lease));
 document.getElementById("leaseForm").addEventListener("submit",e=>e.preventDefault());
 lease();
 render();
+
+// Hero video reel: short clips of different plants, crossfading.
+const CLIPS = [
+ {id:38365,n:"Roses opening on the bush"},
+ {id:8898,n:"Harvesting in the greenhouse"},
+ {id:1895,n:"Flowers and green plants"},
+ {id:34628,n:"Fresh leafy greens"},
+ {id:40294,n:"Pink roses after the rain"},
+ {id:2946,n:"Sun over the greenhouse"}
+];
+const DUR = 7000;
+const reel = document.getElementById("reel"), now = document.getElementById("now"), bars = document.getElementById("bars"), nowName = document.getElementById("nowName");
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!still){
+  const vids = CLIPS.map((c,i)=>{
+    const v = document.createElement("video");
+    v.muted = true; v.playsInline = true; v.loop = true; v.preload = i<2 ? "auto" : "none";
+    v.setAttribute("muted",""); v.setAttribute("playsinline","");
+    v.dataset.q = "720";
+    v.src = `https://assets.mixkit.co/videos/${c.id}/${c.id}-720.mp4`;
+    v.addEventListener("error",()=>{ if(v.dataset.q==="720"){ v.dataset.q="360"; v.src=`https://assets.mixkit.co/videos/${c.id}/${c.id}-360.mp4`; } else { v.dataset.bad="1"; } });
+    reel.appendChild(v);
+    return v;
+  });
+  bars.innerHTML = CLIPS.map((c,i)=>`<button aria-label="Show ${c.n}"><i></i></button>`).join("");
+  const btns = [...bars.children];
+  bars.style.setProperty("--d", DUR+"ms");
+  let cur = -1, timer;
+  function show(i){
+    let tries = 0;
+    while(vids[i].dataset.bad && tries++ < vids.length) i = (i+1)%vids.length;
+    if(vids[i].dataset.bad) return;
+    vids.forEach((v,k)=>{ if(k!==i){ v.classList.remove("on"); setTimeout(()=>{ if(!v.classList.contains("on")) v.pause(); },1500);} });
+    const v = vids[i];
+    v.preload = "auto";
+    const p = v.play(); if(p && p.catch) p.catch(()=>{});
+    v.classList.add("on");
+    const nx = vids[(i+1)%vids.length]; nx.preload = "auto"; nx.load && nx.readyState===0 && nx.load();
+    btns.forEach((b,k)=>{ b.classList.remove("on"); b.classList.toggle("done", k<i); });
+    void btns[i].offsetWidth; btns[i].classList.add("on");
+    nowName.textContent = CLIPS[i].n;
+    now.hidden = false;
+    cur = i;
+    clearTimeout(timer); timer = setTimeout(()=>show((cur+1)%vids.length), DUR);
+  }
+  btns.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+  vids[0].addEventListener("loadeddata",()=>{ if(cur<0) show(0); },{once:true});
+  setTimeout(()=>{ if(cur<0 && !vids[0].dataset.bad) show(0); }, 2500);
+}
 }
 </script>
 </body>
