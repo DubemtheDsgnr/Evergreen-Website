@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact us | Evergreen Farms</title>
+<meta name="description" content="Contact Evergreen Farms in Grailland, Iju Hills. Order produce, ask about leasing farmland or plan a visit on WhatsApp.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:start}
+.cform{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.5vw,38px);display:grid;gap:14px;box-shadow:0 20px 50px rgba(29,74,42,.07)}
+.cform h2{font-size:clamp(28px,3vw,36px);margin:0}
+.cform>p{color:var(--soft);margin:0 0 4px}
+.cform label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.cform input,.cform select,.cform textarea{font:16px Figtree,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)}
+.cform input:focus,.cform select:focus,.cform textarea:focus{background:#fff;border-color:var(--leaf)}
+.cform textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.topics{display:flex;flex-wrap:wrap;gap:8px}
+.topics button{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 14.5px Figtree,sans-serif;cursor:pointer}
+.topics button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.cform .pill{width:100%}
+.cform small{color:var(--soft);font-size:13px}
+.side{display:grid;gap:16px}
+.side>div{border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px}
+.side i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--green);color:#fff}
+.side i svg{width:22px;height:22px}
+.side h3{margin:2px 0 4px;font-size:21px}
+.side p{margin:0 0 10px;color:var(--soft);font-size:15px}
+.side a{color:var(--green);font-weight:600;text-decoration:none}
+.side a:hover{text-decoration:underline}
+.side .hl{background:var(--green);border-color:var(--green);color:#fff}
+.side .hl i{background:#fff;color:var(--green)}
+.side .hl h3{color:#fff}.side .hl p{color:rgba(255,255,255,.8)}.side .hl a{color:#c6e8a4}
+.faq{background:var(--cream)}
+.faq .in{max-width:860px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-bottom:12px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font:500 19px/1.3 Fraunces,serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--green);font:600 20px Figtree,sans-serif;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);margin:0 0 18px}
+details a{color:var(--green);font-weight:600}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="contact">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M20 3c-9 0-15 4-15 11 0 2 .6 3.7 1.6 5L4 21.6 5.4 23 8 20.4C9.3 21.4 11 22 13 22c7 0 9-8 7-19ZM9.5 17.9 15 12.4l-1.4-1.4-5.5 5.5A5.6 5.6 0 0 1 7 14c0-5 4-8 11-9 1 7-.6 15-5 15-1.4 0-2.5-.4-3.5-1.1Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></symbol>
+</svg>
+<div id="site-header"></div>
+
+<section class="band phead"><div class="in">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Contact</span></nav>
+  <h1>Contact us</h1>
+  <p class="lead">Order produce, ask about leasing farmland or plan a visit to the farm. The quickest way to reach us is on WhatsApp.</p>
+</div></section>
+
+<section class="band" style="padding-top:clamp(20px,3vw,36px)"><div class="in cgrid">
+  <form class="cform" id="cform">
+    <h2>Send us a message</h2>
+    <p>Fill this in and we'll open WhatsApp with your message ready to send.</p>
+    <div><div style="font-weight:600;font-size:14.5px;margin-bottom:8px">What is it about?</div>
+      <div class="topics" id="topics" role="group" aria-label="Topic"></div></div>
+    <div class="two">
+      <label for="cName">Full name<input id="cName" autocomplete="name"></label>
+      <label for="cPhone">Phone number (optional)<input id="cPhone" type="tel" autocomplete="tel"></label>
+    </div>
+    <label for="cProd" id="prodWrap">Produce (optional)<select id="cProd"></select></label>
+    <label for="cMsg">Your message<textarea id="cMsg" placeholder="Tell us what you need"></textarea></label>
+    <a class="pill wa" id="cGo" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Send on WhatsApp</a>
+    <small>Nothing is sent until you press send in WhatsApp.</small>
+  </form>
+
+  <div class="side">
+    <div class="hl"><i><svg><use href="#wa"/></svg></i><div><h3>WhatsApp</h3><p>All orders are placed and confirmed on WhatsApp. It's the fastest way to reach the farm.</p><a class="wa-link" data-msg="Hello Evergreen Farms!" href="#" target="_blank" rel="noopener">Chat with us →</a></div></div>
+    <div id="visit"><i><svg><use href="#pin"/></svg></i><div><h3>Visit the farm</h3><p>Our official office is on the farm at Grailland, Iju Hills. Please message us before you visit so someone is ready to welcome you.</p><a href="https://www.google.com/maps/search/?api=1&query=Grailland%20Iju%20Hills" target="_blank" rel="noopener">Get directions →</a></div></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 20h18M6 20V9m6 11V5m6 15v-8"/></svg></i><div><h3>Lease farmland</h3><p>Plots are available to lease by the season or by the year.</p><a href="/#lease">Ask about a plot →</a></div></div>
+    <div><i><svg><use href="#leaf"/></svg></i><div><h3>Our produce</h3><p>Roses, lilies, green vegetables, okra, pepper, habanero, pineapple and oranges.</p><a href="/produce">See what's available →</a></div></div>
+  </div>
+</div></section>
+
+<section class="band faq"><div class="in">
+  <div class="head" style="justify-content:center;text-align:center;flex-direction:column;align-items:center"><span class="kicker"><svg><use href="#leaf"/></svg>Good to know</span><h2 style="margin:0">Frequently asked questions</h2></div>
+  <details open><summary>How do I place an order?</summary><p>Open any item on the <a href="/produce">produce page</a> and tap “Make an order”, or send us a message from this page. WhatsApp opens with your order written out; press send and we'll confirm availability and the price.</p></details>
+  <details><summary>Can you deliver?</summary><p>You can collect your order at the farm in Grailland, Iju Hills. If you need delivery, ask in the chat and we'll let you know what's possible for your location.</p></details>
+  <details><summary>Is everything available all year?</summary><p>Availability changes with the harvest. Each product shows whether it's available, limited or out of season. If something is out of season, tap “Ask when it's back”.</p></details>
+  <details><summary>Can I visit the farm?</summary><p>Yes. Our office is on the farm. Message us first so we can plan your visit and have someone ready to show you around.</p></details>
+  <details><summary>How does leasing land work?</summary><p>We lease portions of our land for you to farm. Tell us the size you need, how long you'd like to lease and what you plan to grow, and we'll share the available options and terms. <a href="/#lease">Ask about a plot</a>.</p></details>
+</div></section>
+
+<div id="site-footer"></div>
+<script src="/assets/site.js"></script>
+<script>
+{
+const T = [
+ {k:"order", t:"Place an order", h:"I'd like to place an order."},
+ {k:"lease", t:"Lease farmland", h:"I'd like to ask about leasing farmland."},
+ {k:"visit", t:"Visit the farm", h:"I'd like to visit the farm."},
+ {k:"other", t:"Something else", h:"I have a question."}
+];
+let topic = "order";
+const tp = document.getElementById("topics");
+tp.innerHTML = T.map(x=>`<button type="button" data-k="${x.k}" aria-pressed="${x.k===topic}">${x.t}</button>`).join("");
+const sel = document.getElementById("cProd");
+sel.innerHTML = `<option value="">Not sure yet</option>` + P.map(p=>`<option>${esc(p.n)}</option>`).join("");
+const pre = new URLSearchParams(location.search).get("product");
+if(pre){ const m = P.find(p=>p.slug===pre); if(m) sel.value = m.n; }
+const f = ["cName","cPhone","cProd","cMsg"].map(id=>document.getElementById(id));
+const go = document.getElementById("cGo"), pw = document.getElementById("prodWrap");
+function upd(){
+  const x = T.find(t=>t.k===topic);
+  pw.style.display = topic==="order" ? "" : "none";
+  const [n,ph,pr,m] = f.map(e=>e.value.trim());
+  go.href = wa("Hello Evergreen Farms! " + x.h + (n?"\nName: "+n:"") + (ph?"\nPhone: "+ph:"") + (topic==="order"&&pr?"\nProduce: "+pr:"") + (m?"\n\n"+m:""));
+}
+tp.addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return; topic = b.dataset.k; tp.querySelectorAll("button").forEach(y=>y.setAttribute("aria-pressed", String(y===b))); upd(); });
+f.forEach(e=>e.addEventListener("input", upd));
+document.getElementById("cform").addEventListener("submit", e=>e.preventDefault());
+upd();
+fillWa();
+}
+</script>
+</body>
+</html>

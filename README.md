@@ -1,9 +1,18 @@
 # Evergreen Farms
 
-Website for Evergreen Farms, Grailland, Iju Hills. Roses, lilies, green vegetables, okra, pepper, habanero, pineapple and oranges; orders on WhatsApp; farmland to lease.
+Website for Evergreen Farms, Grailland, Iju Hills: roses, lilies, green vegetables, okra, pepper, habanero, pineapple and oranges. Orders are placed on WhatsApp; farmland is available to lease.
 
-Static site: `index.html` + `logo.png`. Deployed on Vercel.
+Static site deployed on Vercel.
 
-To set the WhatsApp number, edit `const WA = ""` near the bottom of `index.html` (international format, digits only, e.g. `2348012345678`).
+## Pages
+- `/` home (`index.html`)
+- `/produce` all produce (`produce.html`)
+- `/produce/<slug>` product detail, e.g. `/produce/roses` (`product.html`, routed in `vercel.json`)
+- `/contact` contact us (`contact.html`)
 
-To update availability, edit the `a:` value for each product in `const P` in `index.html`: `"yes"` (Available), `"low"` (Limited) or `"no"` (Out of season). Out-of-season items show an "Ask when it's back" button instead of "Make an order".
+## Editing
+Shared header, footer, product data and helpers live in `assets/site.js`; shared styles in `assets/site.css`.
+
+- **WhatsApp number:** set `const WA = ""` at the top of `assets/site.js` (international format, digits only, e.g. `2348012345678`).
+- **Availability:** in `const P` in `assets/site.js`, set each product's `a:` to `"yes"` (Available), `"low"` (Limited) or `"no"` (Out of season). Out-of-season items show "Ask when it's back" instead of "Make an order".
+- **Product details:** each product in `const P` has `about`, `uses`, `care`, photos (`img`, `gallery`) and an optional close-up video (`vid`).

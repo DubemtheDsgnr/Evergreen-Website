@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/produce/:slug", "destination": "/product" }
+  ]
+}
