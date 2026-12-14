@@ -180,7 +180,7 @@ const G = [
 ];
 
 // Greenhouse mosaic
-const MZ = [0,2,1,7,4];
+const MZ = [0,2,1,7];
 document.getElementById("mosaic").innerHTML = MZ.map(i=>`<figure data-g="${i}" tabindex="0"><img loading="lazy" src="${U(G[i].id,900)}" alt="${esc(G[i].t)}"></figure>`).join("");
 
 // Zones
