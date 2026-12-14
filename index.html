@@ -76,20 +76,31 @@ header nav a:hover{color:var(--green)}
 
 <style>
 .hero{position:relative;min-height:min(84vh,740px);display:flex;align-items:flex-end;color:#fff;background:var(--green);overflow:hidden}
-.hero>img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reel{position:absolute;inset:0}
-.reel video{opacity:0;transition:opacity 1.4s ease}
-.reel video.on{opacity:1}
-.hero::after{z-index:0}
-.now{position:absolute;z-index:2;right:max(4vw,20px);top:24px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.now b{font:italic 400 17px Fraunces,serif;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px}
-.bars{display:flex;gap:6px}
-.bars button{width:34px;height:20px;padding:8px 0;border:0;background:transparent;cursor:pointer}
-.bars button i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
-.bars button i::after{content:"";display:block;height:100%;width:0;background:#fff}
-.bars button.on i::after{animation:fill var(--d,7s) linear forwards}
-.bars button.done i::after{width:100%}
-@keyframes fill{to{width:100%}}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;z-index:1}
+.scene.on{opacity:1;z-index:2}
+.scene>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+.scene .prod{opacity:0}
+.scene.on .farm{animation:fin 3.6s ease-in-out forwards}
+.scene.zoom .farm{animation:fout 1.3s cubic-bezier(.55,0,.45,1) forwards}
+.scene.zoom .prod{animation:pin 7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes fin{from{transform:scale(1)}to{transform:scale(1.22)}}
+@keyframes fout{from{transform:scale(1.22);opacity:1}to{transform:scale(3);opacity:0}}
+@keyframes pin{0%{transform:scale(1.8);opacity:0}18%{transform:scale(1.08);opacity:1}100%{transform:scale(1.2);opacity:1}}
+.pcard{position:absolute;z-index:3;right:max(4vw,20px);top:24px;width:min(330px,calc(100% - 40px));background:#fff;color:var(--ink);border-radius:20px;padding:12px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.25);opacity:0;transform:translateY(-12px) scale(.96);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pcard.show{opacity:1;transform:none}
+.pcard img{width:72px;height:72px;border-radius:14px;object-fit:cover;grid-row:span 2}
+.pcard small{font-size:12.5px;font-weight:600;color:var(--leaf)}
+.pcard h3{margin:0;font-size:24px}
+.pcard .ft{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+.pcard .ft a{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:14px;border-radius:999px;padding:7px 14px;white-space:nowrap}
+.pcard .ft a svg{width:15px;height:15px}
+.sdots{position:absolute;z-index:3;right:max(4vw,20px);top:196px;display:flex;gap:6px}
+.sdots button{width:22px;height:22px;padding:9px 0;border:0;background:transparent;cursor:pointer}
+.sdots button i{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.45);transition:background .3s}
+.sdots button.on i{background:#fff}
+@media(max-width:820px){.pcard{left:16px;right:16px;width:auto;top:16px}.sdots{left:16px;right:auto;top:auto;bottom:auto}.sdots{top:188px}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,30,19,.1) 0%,rgba(14,30,19,.3) 45%,rgba(14,30,19,.85) 100%)}
 .hero .in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
 .hero h1{font-size:clamp(50px,7.6vw,100px);letter-spacing:-.035em;line-height:.96;margin:0;color:#fff}
@@ -102,8 +113,9 @@ header nav a:hover{color:var(--green)}
 </style>
 <section class="band hero" id="top">
   <img src="https://images.unsplash.com/photo-1708796705570-33fd29ef67d0?auto=format&fit=crop&w=2000&q=80" alt="Rows of plants growing inside a greenhouse" fetchpriority="high">
-  <div class="reel" id="reel" aria-hidden="true"></div>
-  <div class="now" id="now" hidden><b id="nowName"></b><div class="bars" id="bars"></div></div>
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <div class="pcard" id="pcard" aria-live="polite"><img id="pcImg" alt=""><small id="pcKind"></small><h3 id="pcName"></h3><div class="ft"><span class="av" id="pcAv"></span><a id="pcGo" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Make an order</a></div></div>
+  <div class="sdots" id="sdots"></div>
   <div class="in">
     <div><div class="where"><svg><use href="#pin"/></svg>Grailland, Iju Hills</div><h1>Grown on the hills of <em>Iju.</em></h1></div>
     <div>
@@ -157,14 +169,9 @@ header nav a:hover{color:var(--green)}
 .add .order:hover{background:#143a20}
 .add .order svg{width:17px;height:17px}
 .add .order.ask{background:#fff;color:var(--green);border:1.5px solid var(--green)}
-.add .link{background:transparent;border:0;color:var(--green);font:600 14px Figtree,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
-.add button{min-height:44px;border-radius:999px;font:600 14.5px Figtree,sans-serif;cursor:pointer}
-.add .st{display:flex;align-items:center;justify-content:space-between;background:var(--mint);color:var(--green);border-radius:999px;padding:0 2px;min-height:36px}
-.add .st button{width:36px;min-height:36px;border:0;background:transparent;color:var(--green);font-size:19px}
-.add .st output{font-weight:600;font-size:14.5px}
 </style>
 <section class="band" id="produce"><div class="in">
-  <div class="head"><div><div class="kicker"><svg><use href="#leaf"/></svg>Fresh from the farm</div><h2 style="margin:0">What we grow</h2></div><p class="lead">Tap “Make an order” to order any item on WhatsApp, or add several items to your basket and send them together.</p></div>
+  <div class="head"><div><div class="kicker"><svg><use href="#leaf"/></svg>Fresh from the farm</div><h2 style="margin:0">What we grow</h2></div><p class="lead">Tap “Make an order” on any item and we'll continue the order with you on WhatsApp.</p></div>
   <div class="filters" role="group" aria-label="Filter produce" id="filters"></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -223,8 +230,8 @@ header nav a:hover{color:var(--green)}
 <section class="band" id="order"><div class="in">
   <div class="head"><div class="kicker"><svg><use href="#wa"/></svg>How to order</div><h2 style="margin:0">Ordering is just a chat away</h2><p class="lead">No accounts and no checkout pages. You talk directly with someone from the farm.</p></div>
   <div class="flow">
-    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-1.5 10h-11z"/><path d="M9 9l3-5 3 5"/></svg></i><small>Step one</small><h3>Fill your basket</h3><p>Add flowers, vegetables or fruit, or just message us with what you need.</p></div>
-    <div><i><svg><use href="#wa"/></svg></i><small>Step two</small><h3>Send on WhatsApp</h3><p>Your order opens ready to send. We reply to confirm availability, quantities and price.</p></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-1.5 10h-11z"/><path d="M9 9l3-5 3 5"/></svg></i><small>Step one</small><h3>Choose your produce</h3><p>Tap “Make an order” on any item, or message us with a list of what you need.</p></div>
+    <div><i><svg><use href="#wa"/></svg></i><small>Step two</small><h3>Send on WhatsApp</h3><p>Your message opens ready to send. We reply to confirm availability, quantities and price.</p></div>
     <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><small>Step three</small><h3>Collect your order</h3><p>Pick up at the farm in Grailland, Iju Hills, or ask about delivery in the chat.</p></div>
   </div>
   <div class="cta"><a class="pill wa wa-link" data-msg="Hello Evergreen Farms! I'd like to place an order." href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Start your order</a></div>
@@ -325,21 +332,6 @@ footer li a:hover{color:#fff}
   <div class="fbot"><span>© 2026 Evergreen Farms. All rights reserved.</span><span>Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · Videos from <a href="https://mixkit.co" target="_blank" rel="noopener">Mixkit</a></span></div>
 </div></footer>
 
-<style>
-.basket{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:50;width:min(620px,calc(100% - 24px));background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 24px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.16);transition:transform .35s}
-.basket.show{transform:translate(-50%,0)}
-.basket div{flex:1;line-height:1.3}
-.basket b{display:block;font-size:15.5px}
-.basket span{font-size:13.5px;color:var(--soft);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.basket .clear{background:transparent;border:0;color:var(--soft);font:500 14px Figtree,sans-serif;cursor:pointer;min-height:44px;text-decoration:underline}
-@media(max-width:480px){.basket .clear{display:none}.basket{border-radius:22px}}
-</style>
-<div class="basket" id="basket" aria-live="polite">
-  <div><b id="bCount"></b><span id="bList"></span></div>
-  <button class="clear" id="bClear" type="button">Clear</button>
-  <a class="pill wa" id="bSend" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Send order</a>
-</div>
-
 <script>
 {
 // The farm's WhatsApp number, international format, digits only, e.g. "2348012345678".
@@ -363,42 +355,25 @@ const P = [
 const cats = ["all","Flowers","Vegetables","Fruit"];
 document.getElementById("filters").innerHTML = cats.map(c=>`<button aria-pressed="${c==="all"}" data-f="${c}">${c==="all"?"All produce":c}<span>${c==="all"?P.length:P.filter(p=>p.k===c).length}</span></button>`).join("");
 
-const B = {};
 const grid = document.getElementById("grid");
 let filter = "all";
 function card(p){
-  const q = B[p.id]||0, off = p.a==="no";
+  const off = p.a==="no";
   const order = off
     ? `<a class="order ask" href="${wa("Hello Evergreen Farms! When will "+p.n.toLowerCase()+" be available again?")}" target="_blank" rel="noopener">Ask when it's back</a>`
     : `<a class="order" href="${wa("Hello Evergreen Farms! I'd like to order "+p.n.toLowerCase()+". Please let me know the price and quantities available.")}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Make an order</a>`;
-  const extra = off ? "" : q
-    ? `<div class="st"><button data-d="-1" data-id="${p.id}" aria-label="Remove one ${p.n}">−</button><output>${q} in basket</output><button data-d="1" data-id="${p.id}" aria-label="Add one ${p.n}">+</button></div>`
-    : `<button class="link" data-d="1" data-id="${p.id}">Add to basket for a bigger order</button>`;
-  return `<article class="card${off?" off":""}"><div class="ph"><img loading="lazy" src="${U(p.img)}" alt="${p.alt}"><span class="tag">${p.tag}</span></div><div class="bd"><div class="row"><span class="kicker" style="margin:0;font-size:13px">${p.k}</span><span class="av ${p.a}">${AV[p.a]}</span></div><h3>${p.n}</h3><p>${p.t}</p><div class="add">${order}${extra}</div></div></article>`;
+  return `<article class="card${off?" off":""}"><div class="ph"><img loading="lazy" src="${U(p.img)}" alt="${p.alt}"><span class="tag">${p.tag}</span></div><div class="bd"><div class="row"><span class="kicker" style="margin:0;font-size:13px">${p.k}</span><span class="av ${p.a}">${AV[p.a]}</span></div><h3>${p.n}</h3><p>${p.t}</p><div class="add">${order}</div></div></article>`;
 }
 function render(){
   grid.innerHTML = P.filter(p=>filter==="all"||p.k===filter).map(card).join("");
-  const items = P.filter(p=>B[p.id]);
-  const n = items.reduce((s,p)=>s+B[p.id],0);
-  document.getElementById("basket").classList.toggle("show", n>0);
-  document.getElementById("bCount").textContent = n + (n===1?" item":" items") + " in your basket";
-  document.getElementById("bList").textContent = items.map(p=>B[p.id]+" × "+p.n).join(", ");
-  document.getElementById("bSend").href = wa("Hello Evergreen Farms! I'd like to order:\n" + items.map(p=>"• "+p.n+" × "+B[p.id]).join("\n") + "\n\nPlease confirm availability and the total. Thank you!");
 }
 function setFilter(f){
   filter = f;
   document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed", String(x.dataset.f===f)));
   render();
 }
-grid.addEventListener("click", e=>{
-  const b = e.target.closest("button[data-id]"); if(!b) return;
-  const v = (B[b.dataset.id]||0) + (+b.dataset.d);
-  if(v>0) B[b.dataset.id] = v; else delete B[b.dataset.id];
-  render();
-});
 document.getElementById("filters").addEventListener("click", e=>{const b=e.target.closest("button[data-f]"); if(b) setFilter(b.dataset.f);});
 document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.go)));
-document.getElementById("bClear").addEventListener("click",()=>{for(const k in B) delete B[k]; render();});
 document.querySelectorAll(".wa-link").forEach(a=>a.href = wa(a.dataset.msg));
 
 const dr = document.getElementById("drawer");
@@ -417,53 +392,77 @@ document.getElementById("leaseForm").addEventListener("submit",e=>e.preventDefau
 lease();
 render();
 
-// Hero video reel: short clips of different plants, crossfading.
-const CLIPS = [
- {id:38365,n:"Roses opening on the bush"},
- {id:8898,n:"Harvesting in the greenhouse"},
- {id:1895,n:"Flowers and green plants"},
- {id:34628,n:"Fresh leafy greens"},
- {id:40294,n:"Pink roses after the rain"},
- {id:2946,n:"Sun over the greenhouse"}
+// Hero: each scene opens on a wide farm shot, zooms into one product, then shows its card.
+// f = farm clip, v = product close-up clip (Mixkit ids); without v the product photo is used.
+const SC = [
+ {p:"rose",f:47274,v:38365},
+ {p:"lily",f:2946},
+ {p:"greens",f:825,v:34628},
+ {p:"okra",f:8898},
+ {p:"pepper",f:829},
+ {p:"habanero",f:3003},
+ {p:"pineapple",f:822},
+ {p:"orange",f:824}
 ];
-const DUR = 7000;
-const reel = document.getElementById("reel"), now = document.getElementById("now"), bars = document.getElementById("bars"), nowName = document.getElementById("nowName");
-const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(!still){
-  const vids = CLIPS.map((c,i)=>{
-    const v = document.createElement("video");
-    v.muted = true; v.playsInline = true; v.loop = true; v.preload = i<2 ? "auto" : "none";
-    v.setAttribute("muted",""); v.setAttribute("playsinline","");
-    v.dataset.q = "720";
-    v.src = `https://assets.mixkit.co/videos/${c.id}/${c.id}-720.mp4`;
-    v.addEventListener("error",()=>{ if(v.dataset.q==="720"){ v.dataset.q="360"; v.src=`https://assets.mixkit.co/videos/${c.id}/${c.id}-360.mp4`; } else { v.dataset.bad="1"; } });
-    reel.appendChild(v);
-    return v;
-  });
-  bars.innerHTML = CLIPS.map((c,i)=>`<button aria-label="Show ${c.n}"><i></i></button>`).join("");
-  const btns = [...bars.children];
-  bars.style.setProperty("--d", DUR+"ms");
-  let cur = -1, timer;
-  function show(i){
-    let tries = 0;
-    while(vids[i].dataset.bad && tries++ < vids.length) i = (i+1)%vids.length;
-    if(vids[i].dataset.bad) return;
-    vids.forEach((v,k)=>{ if(k!==i){ v.classList.remove("on"); setTimeout(()=>{ if(!v.classList.contains("on")) v.pause(); },1500);} });
-    const v = vids[i];
-    v.preload = "auto";
-    const p = v.play(); if(p && p.catch) p.catch(()=>{});
-    v.classList.add("on");
-    const nx = vids[(i+1)%vids.length]; nx.preload = "auto"; nx.load && nx.readyState===0 && nx.load();
-    btns.forEach((b,k)=>{ b.classList.remove("on"); b.classList.toggle("done", k<i); });
-    void btns[i].offsetWidth; btns[i].classList.add("on");
-    nowName.textContent = CLIPS[i].n;
-    now.hidden = false;
-    cur = i;
-    clearTimeout(timer); timer = setTimeout(()=>show((cur+1)%vids.length), DUR);
+const FARM_MS = 3200, SCENE_MS = 9500;
+const stage = document.getElementById("stage"), pc = document.getElementById("pcard"), sd = document.getElementById("sdots");
+const Q = innerWidth < 700 ? "360" : "720";
+function vid(id){
+  const v = document.createElement("video");
+  v.muted = true; v.playsInline = true; v.loop = true; v.preload = "auto";
+  v.setAttribute("muted",""); v.setAttribute("playsinline","");
+  v.dataset.q = Q;
+  v.addEventListener("error",()=>{ if(v.dataset.q==="720"){ v.dataset.q="360"; v.src=`https://assets.mixkit.co/videos/${id}/${id}-360.mp4`; } });
+  v.src = `https://assets.mixkit.co/videos/${id}/${id}-${Q}.mp4`;
+  return v;
+}
+function build(i){
+  const s = SC[i]; if(s.el) return s;
+  const p = P.find(x=>x.id===s.p);
+  const el = document.createElement("div"); el.className = "scene";
+  const farm = vid(s.f); farm.className = "farm";
+  let prod;
+  if(s.v){ prod = vid(s.v); }
+  else { prod = new Image(); prod.src = U(p.img, 1800); prod.alt = ""; }
+  prod.classList.add("prod");
+  el.append(farm, prod); stage.appendChild(el);
+  Object.assign(s, {el, farm, prod, prodObj:p});
+  return s;
+}
+function drop(i){ const s = SC[i]; if(s.el){ s.el.remove(); delete s.el; } }
+const play = m => { const r = m && m.play && m.play(); if(r && r.catch) r.catch(()=>{}); };
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  sd.innerHTML = SC.map((s,i)=>`<button aria-label="Show ${P.find(x=>x.id===s.p).n}"><i></i></button>`).join("");
+  const dots = [...sd.children];
+  let cur = -1, T = [];
+  function scene(i){
+    T.forEach(clearTimeout); T = [];
+    const prev = cur; cur = i;
+    const s = build(i); build((i+1)%SC.length);
+    SC.forEach((_,k)=>{ if(k!==i && k!==prev && k!==(i+1)%SC.length) drop(k); });
+    pc.classList.remove("show");
+    s.el.classList.remove("on","zoom"); void s.el.offsetWidth;
+    if(prev>=0 && prev!==i && SC[prev].el){ const o = SC[prev].el; o.classList.remove("on"); setTimeout(()=>{ if(SC[prev].el===o && cur!==prev){ o.querySelectorAll("video").forEach(v=>v.pause()); } },1000); }
+    s.el.classList.add("on"); play(s.farm);
+    dots.forEach((d,k)=>d.classList.toggle("on", k===i));
+    T.push(setTimeout(()=>{ s.el.classList.add("zoom"); play(s.prod); }, FARM_MS));
+    T.push(setTimeout(()=>{
+      const p = s.prodObj;
+      document.getElementById("pcImg").src = U(p.img, 200);
+      document.getElementById("pcKind").textContent = "Now in focus · " + p.k;
+      document.getElementById("pcName").textContent = p.n;
+      const av = document.getElementById("pcAv"); av.className = "av " + p.a; av.textContent = AV[p.a];
+      document.getElementById("pcGo").href = p.a==="no" ? wa("Hello Evergreen Farms! When will "+p.n.toLowerCase()+" be available again?") : wa("Hello Evergreen Farms! I'd like to order "+p.n.toLowerCase()+". Please let me know the price and quantities available.");
+      pc.classList.add("show");
+    }, FARM_MS + 900));
+    T.push(setTimeout(()=>scene((i+1)%SC.length), SCENE_MS));
   }
-  btns.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
-  vids[0].addEventListener("loadeddata",()=>{ if(cur<0) show(0); },{once:true});
-  setTimeout(()=>{ if(cur<0 && !vids[0].dataset.bad) show(0); }, 2500);
+  dots.forEach((d,i)=>d.addEventListener("click",()=>scene(i)));
+  const first = build(0);
+  let started = false;
+  const go = ()=>{ if(!started){ started = true; scene(0); } };
+  first.farm.addEventListener("loadeddata", go, {once:true});
+  setTimeout(go, 2500);
 }
 }
 </script>
