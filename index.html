@@ -46,9 +46,11 @@ header{padding-inline:max(5vw,20px)}
 .brand img{width:58px;height:auto}
 .brand b{font:400 21px Marcellus,serif;color:var(--green)}
 header nav{display:flex;gap:26px}
-header nav a{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px}
+header nav a{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.btn{white-space:nowrap}
+.brand b{white-space:nowrap}
 header nav a:hover{color:var(--green)}
-@media(max-width:900px){header nav{display:none}}
+@media(max-width:1060px){header nav{display:none}}
 @media(max-width:440px){.brand b{display:none}header .wa span{display:none}header .wa{padding:0 14px}}
 </style>
 <header><div class="in">
