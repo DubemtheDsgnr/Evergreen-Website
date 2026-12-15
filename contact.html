@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .cgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:start}
@@ -28,12 +28,12 @@
 .cform h2{font-size:clamp(28px,3vw,36px);margin:0}
 .cform>p{color:var(--soft);margin:0 0 4px}
 .cform label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
-.cform input,.cform select,.cform textarea{font:16px 'Source Sans 3',system-ui,sans-serif;min-height:48px;padding:10px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)}
+.cform input,.cform select,.cform textarea{font:16px Inter,system-ui,sans-serif;min-height:48px;padding:10px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)}
 .cform input:focus,.cform select:focus,.cform textarea:focus{background:#fff;border-color:var(--leaf)}
 .cform textarea{min-height:120px;resize:vertical}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .topics{display:flex;flex-wrap:wrap;gap:8px}
-.topics button{min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 14.5px 'Source Sans 3',system-ui,sans-serif;cursor:pointer}
+.topics button{min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer}
 .topics button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .cform .pill{width:100%}
 .cform small{color:var(--soft);font-size:13px}
@@ -53,7 +53,7 @@
 details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 20px;margin-bottom:12px}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font:500 19px/1.3 'Cormorant Garamond',Georgia,serif}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;color:var(--green);font:600 20px 'Source Sans 3',system-ui,sans-serif;transition:transform .2s}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;color:var(--green);font:600 20px Inter,system-ui,sans-serif;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--soft);margin:0 0 18px}
 details a{color:var(--green);font-weight:600}
