@@ -20,41 +20,41 @@
 <link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .pd{padding-top:clamp(24px,3vw,36px)}
 .pd .crumbs{margin-bottom:24px}
 .pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
-.gal .main{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3.3;background:var(--mint)}
+.gal .main{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/3.3;background:var(--mint)}
 .gal .main img,.gal .main video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gal .main .tag{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.95);color:var(--green);font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;z-index:1}
+.gal .main .tag{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.95);color:var(--green);font-size:13px;font-weight:600;border-radius:4px;padding:4px 12px;z-index:1}
 .thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.thumbs button{position:relative;width:84px;height:68px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:var(--mint)}
+.thumbs button{position:relative;width:84px;height:68px;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:var(--mint)}
 .thumbs button[aria-pressed=true]{border-color:var(--green)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .thumbs .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.3);color:#fff;font-size:12px;font-weight:600}
 .info h1{font-size:clamp(40px,5vw,60px);letter-spacing:-.03em;margin:6px 0 10px}
-.info .avp{display:inline-flex;align-items:center;border-radius:999px;padding:5px 12px;background:var(--mint);margin-bottom:18px}
+.info .avp{display:inline-flex;align-items:center;border-radius:4px;padding:5px 12px;background:var(--mint);margin-bottom:18px}
 .info .about{font-size:17.5px;color:var(--soft);margin-bottom:22px}
-.specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 22px}
+.specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 22px}
 .specs div{padding:12px 16px;border-bottom:1px solid var(--line)}
 .specs div:nth-child(odd){border-right:1px solid var(--line)}
 .specs div:nth-last-child(-n+2){border-bottom:0}
 .specs dt{font-size:13px;color:var(--soft)}
 .specs dd{margin:2px 0 0;font-weight:600}
-.obox{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:12px}
+.obox{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:12px}
 .obox h2{font-size:24px;margin:0}
 .obox label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
-.obox input,.obox select,.obox textarea{font:16px Figtree,sans-serif;min-height:46px;padding:9px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.obox input,.obox select,.obox textarea{font:16px 'Source Sans 3',system-ui,sans-serif;min-height:46px;padding:9px 14px;border-radius:6px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .obox textarea{min-height:76px;resize:vertical}
 .obox .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .obox .pill{width:100%}
 .obox small{color:var(--soft);font-size:13px}
 .more2{background:var(--cream)}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.tri>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
-.tri i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--green);color:#fff;margin-bottom:14px}
+.tri>div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px}
+.tri i{display:none}
 .tri i svg{width:21px;height:21px}
 .tri ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .tri li{display:flex;gap:10px;color:var(--soft);font-size:15.5px}
@@ -100,7 +100,7 @@ if(!p){
       ${media.length>1 ? `<div class="thumbs" id="thumbs">${media.map((m,i)=>`<button aria-pressed="${i===0}" data-i="${i}" aria-label="${m.type==="vid"?"Play video":"Show photo "+(i+1)}"><img src="${m.type==="vid"?U(p.img,200):U(m.id,200)}" alt="">${m.type==="vid"?'<span class="play">▶ Video</span>':""}</button>`).join("")}</div>` : ""}
     </div>
     <div class="info">
-      <span class="kicker"><svg><use href="#leaf"/></svg>${esc(p.k)}</span>
+      <span class="kicker">${esc(p.k)}</span>
       <h1>${esc(p.n)}</h1>
       <div class="avp"><span class="av ${p.a}">${AV[p.a]}</span></div>
       <p class="about">${esc(p.about)}</p>
@@ -134,7 +134,7 @@ if(!p){
 </div></section>
 
 <section class="band"><div class="in">
-  <div class="head"><div><span class="kicker"><svg><use href="#leaf"/></svg>More from the farm</span><h2 style="margin:0">You may also like</h2></div><a class="pill ghost" href="/produce">See all produce</a></div>
+  <div class="head"><div><span class="kicker">Produce</span><h2 style="margin:0">More from the farm</h2></div><a class="pill ghost" href="/produce">See all produce</a></div>
   <div class="grid" style="margin-top:0">${related.map(card).join("")}</div>
 </div></section>`;
 

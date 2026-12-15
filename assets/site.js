@@ -92,7 +92,7 @@ function card(p){
 
   const ft = document.getElementById("site-footer");
   if (ft) ft.outerHTML = `<footer><div class="in">
-  <div class="ftop"><div><h2>Fresh from Iju Hills.</h2><p>Message us to order flowers, vegetables or fruit.</p></div><a class="pill wa wa-link" data-msg="Hello Evergreen Farms! I'd like to place an order." href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Order on WhatsApp</a></div>
+  <div class="ftop"><div><h2>Order from Evergreen Farms</h2><p>Flowers, vegetables and fruit from Grailland, Iju Hills.</p></div><a class="pill wa wa-link" data-msg="Hello Evergreen Farms! I'd like to place an order." href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Order on WhatsApp</a></div>
   <div class="fcols">
     <div class="fbrand"><img src="/logo.png" alt="Evergreen Farms"><p>Evergreen Farms grows roses, lilies, vegetables and fruit in Grailland, Iju Hills. Nourished by nature.</p></div>
     <div><h4>Produce</h4><ul>${P.map(p => `<li><a href="/produce/${p.slug}">${p.n}</a></li>`).slice(0,4).join("")}<li><a href="/produce">All produce</a></li></ul></div>
