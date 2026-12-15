@@ -17,3 +17,6 @@ Shared header, footer, product data and helpers live in `assets/site.js`; shared
 - **WhatsApp number:** set `const WA = ""` at the top of `assets/site.js` (international format, digits only, e.g. `2348012345678`).
 - **Availability:** in `const P` in `assets/site.js`, set each product's `a:` to `"yes"` (Available), `"low"` (Limited) or `"no"` (Out of season). Out-of-season items show "Ask when it's back" instead of "Make an order".
 - **Product details:** each product in `const P` has `about`, `uses`, `care`, photos (`img`, `gallery`) and an optional close-up video (`vid`).
+
+## Link preview
+`og.png` (1200×630) is the image shown when the site is shared on WhatsApp, Instagram and other apps. It is set on every page with `og:image` tags.
