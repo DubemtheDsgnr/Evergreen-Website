@@ -61,6 +61,15 @@
 .tri li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--leaf);margin-top:9px}
 .tri ol{margin:0;padding-left:20px;display:grid;gap:10px;color:var(--soft);font-size:15.5px}
 .nf{text-align:center;padding:80px 20px}
+.sticky{display:none}
+@media(max-width:760px){
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;align-items:center;gap:12px;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+  .sticky div{flex:1;line-height:1.25}
+  .sticky b{display:block;font:600 20px 'Cormorant Garamond',Georgia,serif}
+  .sticky .av{font-size:12.5px}
+  .sticky .pill{min-height:44px;padding:0 16px;font-size:15px}
+  body{padding-bottom:72px}
+}
 @media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}.tri{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.thumbs button{width:70px;height:58px}.obox .two,.specs{grid-template-columns:minmax(0,1fr)}.specs div{border-right:0!important;border-bottom:1px solid var(--line)!important}.specs div:last-child{border-bottom:0!important}}
 </style>
@@ -78,7 +87,7 @@
 <script src="/assets/site.js"></script>
 <script>
 {
-const slug = (new URLSearchParams(location.search).get("p") || location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
+const slug = (document.body.dataset.slug || new URLSearchParams(location.search).get("p") || location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
 const p = P.find(x => x.slug === slug || x.id === slug);
 const main = document.getElementById("main");
 
@@ -125,6 +134,8 @@ if(!p){
   </div>
 </div></section>
 
+<div class="sticky" id="sticky"><div><b>${esc(p.n)}</b><span class="av ${p.a}">${AV[p.a]}</span></div><a class="pill ${off?"dark":"wa"}" href="#obox"><svg><use href="#wa"/></svg>${off?"Ask when it's back":"Make an order"}</a></div>
+
 <section class="band more2"><div class="in">
   <div class="tri">
     <div><i><svg><use href="#leaf"/></svg></i><h3>Great for</h3><ul>${p.uses.map(u=>`<li>${esc(u)}</li>`).join("")}</ul></div>
@@ -166,6 +177,8 @@ if(!p){
     go.href = wa(head + (q?"\nQuantity: "+q:"") + (d?"\nNeeded by: "+d:"") + "\nCollection: "+h + (n?"\nNotes: "+n:"") + (off?"":"\n\nPlease confirm availability and the price. Thank you!"));
   }
   f.forEach(x=>x.addEventListener("input", upd));
+  const st = document.getElementById("sticky"), ob = document.getElementById("obox");
+  if("IntersectionObserver" in window){ const io = new IntersectionObserver(([e])=>{ st.style.visibility = e.isIntersecting ? "hidden" : ""; }); io.observe(ob); }
   document.getElementById("obox").addEventListener("submit", e=>e.preventDefault());
   upd();
 }

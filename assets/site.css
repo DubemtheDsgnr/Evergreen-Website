@@ -110,3 +110,24 @@ footer li a:hover{color:#fff}
 .filters button{font-size:15.5px}
 .ftop h2{font-weight:600}
 footer h4{font:600 13.5px 'Source Sans 3',system-ui,sans-serif;letter-spacing:.02em;color:#fff}
+
+/* Announcement: short version on phones */
+.ann .sm{display:none}
+@media(max-width:640px){.ann .lg{display:none}.ann .sm{display:inline}}
+
+/* Produce cards: two per row on phones */
+@media(max-width:600px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card .ph{height:128px}
+  .card .tag{left:8px;top:8px;font-size:11.5px;padding:2px 7px}
+  .card .bd{padding:10px 10px 12px}
+  .card .row{flex-direction:column;align-items:flex-start;gap:2px}
+  .card .row .kicker{display:none}
+  .card h3{font-size:20px}
+  .card h3 span{display:none}
+  .card p{font-size:13.5px;margin-bottom:10px}
+  .add .order{min-height:40px;font-size:13.5px;gap:6px;padding:0 6px}
+  .add .order svg{width:15px;height:15px}
+}
+@media(max-width:340px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px 22px}.filters::-webkit-scrollbar{display:none}.filters button{flex:none}}

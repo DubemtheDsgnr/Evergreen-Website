@@ -81,7 +81,7 @@ function card(p){
   const nav = [["home","/","Home"],["produce","/produce","Produce"],["farm","/farm","Our farm"],["lease","/#lease","Lease land"],["contact","/contact","Contact"]];
   const links = nav.map(([k,h,t]) => `<a href="${h}"${k === page ? ' class="on" aria-current="page"' : ""}>${t}</a>`).join("");
   const hd = document.getElementById("site-header");
-  if (hd) hd.outerHTML = `<div class="ann">Orders are placed on WhatsApp. Farmland now available to lease, <a href="/#lease">ask about a plot</a>.</div>
+  if (hd) hd.outerHTML = `<div class="ann"><span class="lg">Orders are placed on WhatsApp. Farmland now available to lease, <a href="/#lease">ask about a plot</a>.</span><span class="sm">Order on WhatsApp · <a href="/#lease">Land to lease</a></span></div>
 <header><div class="in">
   <a class="brand" href="/" aria-label="Evergreen Farms home"><img src="/logo.png" alt="Evergreen Farms logo"><span><b>Evergreen Farms</b><small>Grailland, Iju Hills</small></span></a>
   <nav aria-label="Main">${links}</nav>

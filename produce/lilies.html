@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lilies | Evergreen Farms</title>
+<meta name="description" content="Lilies from our greenhouses bring height, fragrance and elegance to any arrangement. They are a favourite for events, sympathy flowers and statement bouquets.">
+<link rel="canonical" href="https://evergreenfarms.vercel.app/produce/lilies">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Evergreen Farms">
+<meta property="og:title" content="Lilies | Evergreen Farms">
+<meta property="og:description" content="Elegant, fragrant blooms for arrangements. Order on WhatsApp.">
+<meta property="og:url" content="https://evergreenfarms.vercel.app/produce/lilies">
+<meta property="og:image" content="https://images.unsplash.com/photo-1486102515046-44130769cb25?auto=format&fit=crop&w=1200&h=630&q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="White lily flower">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1486102515046-44130769cb25?auto=format&fit=crop&w=1200&h=630&q=80">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.pd{padding-top:clamp(24px,3vw,36px)}
+.pd .crumbs{margin-bottom:24px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.gal .main{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/3.3;background:var(--mint)}
+.gal .main img,.gal .main video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal .main .tag{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.95);color:var(--green);font-size:13px;font-weight:600;border-radius:4px;padding:4px 12px;z-index:1}
+.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.thumbs button{position:relative;width:84px;height:68px;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:var(--mint)}
+.thumbs button[aria-pressed=true]{border-color:var(--green)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.3);color:#fff;font-size:12px;font-weight:600}
+.info h1{font-size:clamp(40px,5vw,60px);letter-spacing:-.03em;margin:6px 0 10px}
+.info .avp{display:inline-flex;align-items:center;border-radius:4px;padding:5px 12px;background:var(--mint);margin-bottom:18px}
+.info .about{font-size:17.5px;color:var(--soft);margin-bottom:22px}
+.specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 22px}
+.specs div{padding:12px 16px;border-bottom:1px solid var(--line)}
+.specs div:nth-child(odd){border-right:1px solid var(--line)}
+.specs div:nth-last-child(-n+2){border-bottom:0}
+.specs dt{font-size:13px;color:var(--soft)}
+.specs dd{margin:2px 0 0;font-weight:600}
+.obox{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:12px}
+.obox h2{font-size:24px;margin:0}
+.obox label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.obox input,.obox select,.obox textarea{font:16px 'Source Sans 3',system-ui,sans-serif;min-height:46px;padding:9px 14px;border-radius:6px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.obox textarea{min-height:76px;resize:vertical}
+.obox .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.obox .pill{width:100%}
+.obox small{color:var(--soft);font-size:13px}
+.more2{background:var(--cream)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tri>div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px}
+.tri i{display:none}
+.tri i svg{width:21px;height:21px}
+.tri ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.tri li{display:flex;gap:10px;color:var(--soft);font-size:15.5px}
+.tri li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--leaf);margin-top:9px}
+.tri ol{margin:0;padding-left:20px;display:grid;gap:10px;color:var(--soft);font-size:15.5px}
+.nf{text-align:center;padding:80px 20px}
+.sticky{display:none}
+@media(max-width:760px){
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;align-items:center;gap:12px;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+  .sticky div{flex:1;line-height:1.25}
+  .sticky b{display:block;font:600 20px 'Cormorant Garamond',Georgia,serif}
+  .sticky .av{font-size:12.5px}
+  .sticky .pill{min-height:44px;padding:0 16px;font-size:15px}
+  body{padding-bottom:72px}
+}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}.tri{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.thumbs button{width:70px;height:58px}.obox .two,.specs{grid-template-columns:minmax(0,1fr)}.specs div{border-right:0!important;border-bottom:1px solid var(--line)!important}.specs div:last-child{border-bottom:0!important}}
+</style>
+</head>
+<body data-page="produce" data-slug="lilies">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M20 3c-9 0-15 4-15 11 0 2 .6 3.7 1.6 5L4 21.6 5.4 23 8 20.4C9.3 21.4 11 22 13 22c7 0 9-8 7-19ZM9.5 17.9 15 12.4l-1.4-1.4-5.5 5.5A5.6 5.6 0 0 1 7 14c0-5 4-8 11-9 1 7-.6 15-5 15-1.4 0-2.5-.4-3.5-1.1Z"/></symbol>
+</svg>
+<div id="site-header"></div>
+
+<main id="main"></main>
+
+<div id="site-footer"></div>
+<script src="/assets/site.js"></script>
+<script>
+{
+const slug = (document.body.dataset.slug || new URLSearchParams(location.search).get("p") || location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
+const p = P.find(x => x.slug === slug || x.id === slug);
+const main = document.getElementById("main");
+
+if(!p){
+  main.innerHTML = `<section class="band nf"><div class="in"><h1>We couldn't find that product</h1><p class="lead" style="margin-inline:auto">It may have been renamed. Have a look at everything we grow.</p><a class="pill dark" href="/produce">See all produce</a></div></section>`;
+} else {
+  document.title = p.n + " | Evergreen Farms";
+  const md = document.querySelector('meta[name=description]'); if(md) md.content = p.about;
+  const off = p.a === "no";
+  const media = [{type:"img", id:p.img, alt:p.alt}].concat(p.gallery.map(g=>({type:"img", id:g, alt:p.n}))).concat(p.vid ? [{type:"vid", id:p.vid}] : []);
+  const related = P.filter(x=>x.k===p.k && x.id!==p.id).concat(P.filter(x=>x.k!==p.k)).slice(0,4);
+
+  main.innerHTML = `
+<section class="band pd"><div class="in">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/produce">Produce</a><span>/</span><span>${esc(p.n)}</span></nav>
+  <div class="pgrid">
+    <div class="gal">
+      <div class="main" id="mainMedia"></div>
+      ${media.length>1 ? `<div class="thumbs" id="thumbs">${media.map((m,i)=>`<button aria-pressed="${i===0}" data-i="${i}" aria-label="${m.type==="vid"?"Play video":"Show photo "+(i+1)}"><img src="${m.type==="vid"?U(p.img,200):U(m.id,200)}" alt="">${m.type==="vid"?'<span class="play">▶ Video</span>':""}</button>`).join("")}</div>` : ""}
+    </div>
+    <div class="info">
+      <span class="kicker">${esc(p.k)}</span>
+      <h1>${esc(p.n)}</h1>
+      <div class="avp"><span class="av ${p.a}">${AV[p.a]}</span></div>
+      <p class="about">${esc(p.about)}</p>
+      <dl class="specs">
+        <div><dt>Category</dt><dd>${esc(p.k)}</dd></div>
+        <div><dt>Grown in</dt><dd>${esc(p.where)}</dd></div>
+        <div><dt>Farm</dt><dd>Grailland, Iju Hills</dd></div>
+        <div><dt>How to order</dt><dd>On WhatsApp</dd></div>
+      </dl>
+      <form class="obox" id="obox">
+        <h2>${off ? "Ask when it's back" : "Make an order"}</h2>
+        <div class="two">
+          <label for="oQty">How much do you need?<input id="oQty" placeholder="${p.k==="Flowers"?"For example, 2 dozen stems":"For example, 1 basket"}"></label>
+          <label for="oWhen">When do you need it?<input id="oWhen" type="date"></label>
+        </div>
+        <label for="oHow">Collection<select id="oHow"><option>I'll pick up at the farm</option><option>I'd like to ask about delivery</option></select></label>
+        <label for="oNote">Anything else (optional)<textarea id="oNote" placeholder="${p.k==="Flowers"?"Colours, occasion, wrapping":"Ripeness, size, how you'll use it"}"></textarea></label>
+        <a class="pill ${off?"dark":"wa"}" id="oGo" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>${off ? "Ask on WhatsApp" : "Make an order on WhatsApp"}</a>
+        <small>Opens WhatsApp with your order written out. We'll confirm availability and the price before anything is final.</small>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<div class="sticky" id="sticky"><div><b>${esc(p.n)}</b><span class="av ${p.a}">${AV[p.a]}</span></div><a class="pill ${off?"dark":"wa"}" href="#obox"><svg><use href="#wa"/></svg>${off?"Ask when it's back":"Make an order"}</a></div>
+
+<section class="band more2"><div class="in">
+  <div class="tri">
+    <div><i><svg><use href="#leaf"/></svg></i><h3>Great for</h3><ul>${p.uses.map(u=>`<li>${esc(u)}</li>`).join("")}</ul></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 8c3 0 7 1 7 5M19 8c-3 0-7 1-7 5"/></svg></i><h3>Keeping it fresh</h3><ul>${p.care.map(u=>`<li>${esc(u)}</li>`).join("")}</ul></div>
+    <div><i><svg><use href="#wa"/></svg></i><h3>How ordering works</h3><ol><li>Fill in the order form and tap the button.</li><li>WhatsApp opens with your order written out. Press send.</li><li>We confirm availability, price and collection with you.</li></ol></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="head"><div><span class="kicker">Produce</span><h2 style="margin:0">More from the farm</h2></div><a class="pill ghost" href="/produce">See all produce</a></div>
+  <div class="grid" style="margin-top:0">${related.map(card).join("")}</div>
+</div></section>`;
+
+  // Gallery
+  const mm = document.getElementById("mainMedia");
+  function showMedia(i){
+    const m = media[i];
+    if(m.type==="vid"){
+      mm.innerHTML = `<video autoplay muted loop playsinline poster="${U(p.img,1200)}" src="https://assets.mixkit.co/videos/${m.id}/${m.id}-720.mp4"></video><span class="tag">${esc(p.tag)}</span>`;
+      const v = mm.querySelector("video");
+      v.addEventListener("error",()=>{ if(!v.dataset.f){ v.dataset.f=1; v.src=`https://assets.mixkit.co/videos/${m.id}/${m.id}-360.mp4`; } });
+    } else {
+      mm.innerHTML = `<img src="${U(m.id,1400)}" alt="${esc(m.alt)}"><span class="tag">${esc(p.tag)}</span>`;
+    }
+    document.querySelectorAll("#thumbs button").forEach(b=>b.setAttribute("aria-pressed", String(+b.dataset.i===i)));
+  }
+  showMedia(0);
+  const th = document.getElementById("thumbs");
+  if(th) th.addEventListener("click", e=>{ const b = e.target.closest("button"); if(b) showMedia(+b.dataset.i); });
+
+  // Order form -> WhatsApp
+  const f = ["oQty","oWhen","oHow","oNote"].map(id=>document.getElementById(id));
+  const go = document.getElementById("oGo");
+  function upd(){
+    const [q,w,h,n] = f.map(x=>x.value.trim());
+    let d = "";
+    if(w){ const [y,m,dd] = w.split("-").map(Number); d = new Date(y,m-1,dd).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long"}); }
+    const head = off ? "Hello Evergreen Farms! When will "+p.n.toLowerCase()+" be available again?" : "Hello Evergreen Farms! I'd like to order "+p.n.toLowerCase()+".";
+    go.href = wa(head + (q?"\nQuantity: "+q:"") + (d?"\nNeeded by: "+d:"") + "\nCollection: "+h + (n?"\nNotes: "+n:"") + (off?"":"\n\nPlease confirm availability and the price. Thank you!"));
+  }
+  f.forEach(x=>x.addEventListener("input", upd));
+  const st = document.getElementById("sticky"), ob = document.getElementById("obox");
+  if("IntersectionObserver" in window){ const io = new IntersectionObserver(([e])=>{ st.style.visibility = e.isIntersecting ? "hidden" : ""; }); io.observe(ob); }
+  document.getElementById("obox").addEventListener("submit", e=>e.preventDefault());
+  upd();
+}
+fillWa();
+}
+</script>
+</body>
+</html>
