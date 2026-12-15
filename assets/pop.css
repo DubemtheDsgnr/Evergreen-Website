@@ -1,0 +1,153 @@
+/* Evergreen Farms: bright, bubbly layer (loaded after site.css) */
+body{background:var(--cream)}
+h1,h2,h3,.brand b,.drawer a,.sticky b{font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:700}
+h2{letter-spacing:-.02em}
+h1 em,h2 em{font-variation-settings:"SOFT" 100,"WONK" 1}
+.lead{color:#4b5a50}
+
+/* Buttons: round, bright, bouncy */
+body .pill{border-radius:999px;font-weight:800;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .2s,background .2s}
+body .pill:hover{transform:translateY(-2px) scale(1.02)}
+body .pill:active{transform:scale(.97)}
+body .dark{background:var(--green);box-shadow:0 8px 0 -2px var(--deep)}
+body .dark:hover{background:#0f9a48}
+body .wa{box-shadow:0 8px 20px rgba(31,168,85,.35)}
+body .ghost{border:2px solid var(--ink);background:#fff;color:var(--ink)}
+body .ghost:hover{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+body .sunbtn,body .glass{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+body .glass:hover{background:#ffd457}
+
+/* Section labels: colourful sticker pills */
+body .kicker{display:inline-flex;align-items:center;gap:7px;background:var(--sun);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:800;font-size:13.5px;transform:rotate(-1.5deg)}
+body .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.75}
+body .kicker.dk{background:var(--lime);color:var(--ink)}
+#bulk .kicker{background:var(--rose);color:#fff}
+#farm .kicker,.gh .kicker{background:var(--lime)}
+#order .kicker{background:var(--tang);color:#fff}
+.card .row .kicker{transform:none;background:transparent;padding:0;font-size:13px;color:var(--soft)}
+.card .row .kicker::before{display:none}
+
+/* Header + announcement */
+body .ann{background:linear-gradient(90deg,var(--rose),var(--tang) 35%,var(--sun) 65%,var(--lime));color:var(--ink);font-weight:700}
+body .ann a{color:var(--ink)}
+body header{background:rgba(255,250,240,.92)}
+header nav a.on::after{height:4px;border-radius:4px;background:var(--sun);bottom:-4px}
+body .brand b{color:var(--deep)}
+
+/* Hero: brighter */
+body .shade{background:linear-gradient(90deg,rgba(6,40,20,.78) 0%,rgba(6,40,20,.45) 45%,rgba(6,40,20,0) 75%),linear-gradient(0deg,rgba(6,40,20,.7) 0%,rgba(6,40,20,0) 40%)}
+body .hero h1 em{color:var(--sun)}
+body .eyebrow{color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px 6px 12px}
+body .eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--lime)}
+body .trust{border-top:0;gap:10px}
+body .trust div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:10px 16px}
+body .trust div:nth-child(1) b{color:var(--sun)}
+body .trust div:nth-child(2) b{color:#ffb3c6}
+body .trust div:nth-child(3) b{color:var(--lime)}
+body .tabs2 button.on{color:var(--ink);background:var(--sun);border-radius:999px;margin-block:10px;min-height:38px}
+body .tabs2 button.on::after{display:none}
+body .rail{background:rgba(6,40,20,.55)}
+body .rail small{color:var(--lime)}
+body .fhero h1 em{color:var(--sun)}
+
+/* Bubbly section backgrounds */
+html body #produce,html body .list-wrap{background:radial-gradient(circle at 6% 8%,#ffe27a 0 90px,transparent 91px),radial-gradient(circle at 97% 92%,#ffc8d6 0 150px,transparent 151px),radial-gradient(circle at 88% 6%,#d9f5b5 0 60px,transparent 61px),var(--butter)}
+html body #bulk{background:radial-gradient(circle at 96% 10%,#ffd0dd 0 130px,transparent 131px),radial-gradient(circle at 3% 90%,#fff0a8 0 110px,transparent 111px),var(--blush)}
+html body #farm,html body .gh{background:radial-gradient(circle at 92% 14%,#c9f09a 0 120px,transparent 121px),radial-gradient(circle at 6% 88%,#fff0a8 0 90px,transparent 91px),var(--mint)}
+html body #order{background:radial-gradient(circle at 5% 15%,#ffd9b8 0 100px,transparent 101px),radial-gradient(circle at 95% 85%,#d9f5b5 0 130px,transparent 131px),var(--peach)}
+html body #lease{background:var(--cream)}
+html body .phead{background:radial-gradient(circle at 92% 20%,#ffe27a 0 110px,transparent 111px),radial-gradient(circle at 78% 95%,#ffc8d6 0 70px,transparent 71px),var(--mint)}
+.faq,.more2{background:radial-gradient(circle at 95% 10%,#ffd0dd 0 110px,transparent 111px),var(--butter)!important}
+#gallery{background:radial-gradient(circle at 4% 6%,#ffe27a 0 90px,transparent 91px),var(--blush)!important}
+
+/* Product cards: coloured tiles that pop */
+body .card{border:0;border-radius:26px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.04),0 10px 24px rgba(60,40,0,.06);transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s}
+body .card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 40px rgba(255,93,134,.18)}
+body .card .ph{background:var(--tile,#e6f8dc);padding:10px}
+body .card .ph img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);border-radius:18px}
+body .card .tag{left:18px;top:18px;background:#fff;color:var(--ink);font-weight:800;border-radius:999px}
+body .card h3{font-size:24px}
+body .av{border-radius:999px;padding:3px 10px;font-weight:800}
+body .av.yes{background:#dcf7d1;color:#137a33}
+body .av.low{background:#fff0c2;color:#9a5d00}
+body .av.no{background:#ffe0dc;color:#b3412f}
+body .av::before{width:7px;height:7px}
+body .add .order{border-radius:999px;background:var(--green);font-weight:800;transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .2s}
+body .add .order:hover{background:#0f9a48;transform:scale(1.03)}
+body .filters{border-bottom:0;gap:8px}
+body .filters button{border:2px solid var(--ink);border-radius:999px;padding:0 16px;color:var(--ink);background:#fff;margin:0}
+body .filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+body .filters button[aria-pressed=true] span{color:var(--sun)}
+
+/* Bulk buyers: coloured bubbles */
+body .buyers>div{border:0;border-radius:22px;padding:18px;background:#fff}
+body .buyers>div:nth-child(1){background:#ffd3df}
+body .buyers>div:nth-child(2){background:#fff0b3}
+body .buyers>div:nth-child(3){background:#ddf5c4}
+body .buyers>div:nth-child(4){background:#ffe1c4}
+body .bform{background:var(--deep);box-shadow:0 20px 40px rgba(13,90,44,.25)}
+body .bform .pill{background:var(--sun);color:var(--ink)}
+body .picks input:checked+span{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+
+/* Steps: big coloured numbers */
+body .flow{counter-reset:st}
+body .flow>div{counter-increment:st;border:0;background:#fff;border-radius:24px;padding:24px;box-shadow:0 10px 24px rgba(60,40,0,.06)}
+body .flow>div::before{content:counter(st);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;margin-bottom:14px;font:800 24px Nunito,sans-serif;color:#fff;background:var(--rose)}
+body .flow>div:nth-child(2)::before{background:var(--tang)}
+body .flow>div:nth-child(3)::before{background:var(--green)}
+body .flow small{display:none}
+body .lsteps li{border:0;background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 20px rgba(60,40,0,.05)}
+body .lsteps li::before{display:inline-grid;place-items:center;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:800;margin-bottom:10px}
+body .lsteps li:nth-child(2)::before{background:#ffb3c6}
+body .lsteps li:nth-child(3)::before{background:var(--lime)}
+body .lsteps li:nth-child(4)::before{background:var(--tang);color:#fff}
+
+/* Farm collage + sticker */
+body .collage .a,body .collage .b{border-radius:30px}
+body .collage .b{border-color:var(--mint);transform:rotate(3deg)}
+body .collage .note{border-radius:50%;width:132px;height:132px;display:grid;place-content:center;text-align:center;background:var(--sun);transform:rotate(-10deg);left:-6px;top:-10px;padding:12px}
+body .collage .note b{font-size:18px;color:var(--ink)}
+body .collage .note span{color:var(--ink);font-size:12.5px}
+
+/* Lease card */
+body .lease{border:0;box-shadow:0 20px 50px rgba(60,40,0,.08);border-radius:30px}
+body .chips span{background:var(--sun);color:var(--ink);border:0;font-weight:800}
+body form input,body form select,body form textarea{border-radius:16px}
+
+/* Inner pages */
+body .stats div{border-radius:24px}
+body .stats div:nth-child(1){background:#fff0b3}body .stats div:nth-child(2){background:#ffd3df}
+body .stats div:nth-child(3){background:#ddf5c4}body .stats div:nth-child(4){background:#ffe1c4}
+body .zone{border:0;border-radius:26px;box-shadow:0 10px 24px rgba(60,40,0,.06)}
+body .zone .chips a{background:var(--sun);color:var(--ink);font-weight:800}
+body .gfil button[aria-pressed=true],body .topics button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+body .masonry figure,body .mosaic figure{border-radius:22px}
+body .side>div{border:0;border-radius:24px;box-shadow:0 8px 20px rgba(60,40,0,.05)}
+body .side>div:nth-child(2){background:#fff0b3}body .side>div:nth-child(3){background:#ddf5c4}body .side>div:nth-child(4){background:#ffd3df}
+body .side .hl{background:var(--deep)}
+body .cform{border:0;box-shadow:0 20px 50px rgba(60,40,0,.08);border-radius:30px}
+body .addr{background:var(--deep);border-radius:30px}
+body .map{border:0;border-radius:30px}
+body details{border:0;border-radius:20px;box-shadow:0 6px 16px rgba(60,40,0,.05)}
+body summary::after{background:var(--sun);border-radius:50%;color:var(--ink)}
+body .tri>div{border:0;border-radius:26px;box-shadow:0 8px 20px rgba(60,40,0,.05)}
+body .tri>div:nth-child(1){background:#ddf5c4}body .tri>div:nth-child(2){background:#fff0b3}body .tri>div:nth-child(3){background:#ffd3df}
+body .tri li::before{background:var(--green)}
+body .gal .main{background:var(--mint);border-radius:28px}
+body .obox{background:#fff;border:0;border-radius:26px;box-shadow:0 14px 36px rgba(60,40,0,.08)}
+body .specs{border-radius:20px;background:#fff}
+body .help{background:var(--deep);border-radius:30px}
+body .cta2 .a{background:var(--deep)}body .cta2 .b{background:var(--sun)}
+body .cta2>div{border-radius:30px}
+
+/* Footer: black with a colourful stripe */
+footer{position:relative;border-top:8px solid transparent;border-image:linear-gradient(90deg,var(--rose),var(--tang),var(--sun),var(--lime),var(--green)) 1}
+footer .ftop h2{color:#fff}
+footer .ftop .pill{background:var(--sun);color:var(--ink);box-shadow:none}
+
+/* Gentle floating on decorative stickers */
+@keyframes bob{50%{transform:rotate(-10deg) translateY(-6px)}}
+body .collage .note{animation:bob 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){body .collage .note{animation:none}body .card:hover,body .pill:hover{transform:none}}
+
+html body #order .head{flex-direction:column;align-items:flex-start;gap:10px}

@@ -12,49 +12,49 @@ const AV = {yes: "Available", low: "Limited", no: "Out of season"};
 
 // Produce. img/gallery are Unsplash photo ids; vid is a Mixkit clip id.
 const P = [
- {id:"rose", slug:"roses", a:"yes", n:"Roses", k:"Flowers", tag:"Greenhouse grown", where:"Greenhouse",
+ {id:"rose", c:"#ffd3df", slug:"roses", a:"yes", n:"Roses", k:"Flowers", tag:"Greenhouse grown", where:"Greenhouse",
   t:"Fresh-cut stems for bouquets, events and gifts.",
   about:"Our roses are grown in the greenhouses at Evergreen Farms and cut fresh for bouquets, weddings, events and gifts. Order a few stems for home or larger quantities for décor.",
   uses:["Bouquets and gifts","Weddings and events","Home and office décor"],
   care:["Trim stems at an angle before placing them in water","Change the water every two days","Keep away from direct sun and heat"],
   img:"1494972308805-463bc619d34e", alt:"Red roses", gallery:["1559779080-6970e0186790","1582758054019-6e219958f733"], vid:38365},
- {id:"lily", slug:"lilies", a:"yes", n:"Lilies", k:"Flowers", tag:"Greenhouse grown", where:"Greenhouse",
+ {id:"lily", c:"#f1e6ff", slug:"lilies", a:"yes", n:"Lilies", k:"Flowers", tag:"Greenhouse grown", where:"Greenhouse",
   t:"Elegant, fragrant blooms for arrangements.",
   about:"Lilies from our greenhouses bring height, fragrance and elegance to any arrangement. They are a favourite for events, sympathy flowers and statement bouquets.",
   uses:["Arrangements and centrepieces","Events and ceremonies","Sympathy and remembrance flowers"],
   care:["Remove the pollen tips as flowers open to avoid stains","Trim stems and use clean, fresh water","Remove faded blooms so buds keep opening"],
   img:"1486102515046-44130769cb25", alt:"White lily flower", gallery:["1775338144565-b7fc4ac80fb6"]},
- {id:"greens", slug:"green-vegetables", a:"yes", n:"Green vegetables", k:"Vegetables", tag:"Picked fresh", where:"Farm beds",
+ {id:"greens", c:"#ddf5c4", slug:"green-vegetables", a:"yes", n:"Green vegetables", k:"Vegetables", tag:"Picked fresh", where:"Farm beds",
   t:"Tender leafy greens for soups and stews.",
   about:"Tender leafy greens picked fresh from our farm beds, ready for soups, stews and salads. Tell us what you are cooking and we will advise on the best greens available that week.",
   uses:["Soups and stews","Salads and wraps","Smoothies and juices"],
   care:["Wrap loosely in a paper towel and refrigerate","Wash just before cooking, not before storing","Use within a few days for the best flavour"],
   img:"1692011435130-c95a0d94224b", alt:"Hands holding green leafy vegetables", gallery:["1774527917846-76e7350f0629"], vid:34628},
- {id:"okra", slug:"okra", a:"yes", n:"Okra", k:"Vegetables", tag:"Picked fresh", where:"Farm beds",
+ {id:"okra", c:"#e4f6c9", slug:"okra", a:"yes", n:"Okra", k:"Vegetables", tag:"Picked fresh", where:"Farm beds",
   t:"Young, crisp pods for okra soup.",
   about:"Young, tender okra pods harvested while they are still crisp. Perfect for okra soup, stews and grilling.",
   uses:["Okra soup","Stews","Grilled or stir-fried"],
   care:["Keep pods dry and store in the fridge","Use within two to three days","Slice just before cooking"],
   img:"1425543103986-22abb7d7e8d2", alt:"Okra in a white bowl", gallery:["1759860002366-0d8dd828742c"]},
- {id:"pepper", slug:"pepper", a:"yes", n:"Pepper", k:"Vegetables", tag:"Picked fresh", where:"Farm beds",
+ {id:"pepper", c:"#ffd6cf", slug:"pepper", a:"yes", n:"Pepper", k:"Vegetables", tag:"Picked fresh", where:"Farm beds",
   t:"Bright red pepper for stews and sauces.",
   about:"Bright, flavourful red pepper for everyday cooking. The base of a good stew, sauce or pepper soup.",
   uses:["Stew and sauce base","Pepper soup","Jollof and fried rice"],
   care:["Store in a cool place or in the fridge","Blend extra pepper and freeze in portions","Wash just before use"],
   img:"1599986937504-92aa9b0d2fac", alt:"Red and green chili peppers", gallery:["1707857204225-b526447975ab"]},
- {id:"habanero", slug:"habanero", a:"yes", n:"Habanero", k:"Vegetables", tag:"Hot", where:"Farm beds",
+ {id:"habanero", c:"#ffe0c2", slug:"habanero", a:"yes", n:"Habanero", k:"Vegetables", tag:"Hot", where:"Farm beds",
   t:"Fragrant, fiery ata rodo for real heat.",
   about:"Fragrant, fiery habanero (ata rodo) for when you want real heat. A little goes a long way in stews, sauces and marinades.",
   uses:["Pepper sauce","Stews and soups","Marinades"],
   care:["Handle with gloves and keep away from your eyes","Store in the fridge","Freeze whole to keep for longer"],
   img:"1697623847028-b10b40a093dd", alt:"Orange habanero peppers on the plant", gallery:[]},
- {id:"pineapple", slug:"pineapple", a:"yes", n:"Pineapple", k:"Fruit", tag:"Sweet", where:"Open field",
+ {id:"pineapple", c:"#fff0b3", slug:"pineapple", a:"yes", n:"Pineapple", k:"Fruit", tag:"Sweet", where:"Open field",
   t:"Sweet, juicy pineapples from our fields.",
   about:"Sweet, juicy pineapples grown in the open fields at Evergreen Farms. Great for eating fresh, juicing and desserts.",
   uses:["Fresh eating","Juice and smoothies","Desserts and fruit salads"],
   care:["Keep at room temperature until fragrant","Refrigerate once cut","Use cut pineapple within three days"],
   img:"1649960861739-113b8588eaf8", alt:"Pineapple growing on the plant", gallery:["1765052293637-1dced17e0095"]},
- {id:"orange", slug:"oranges", a:"yes", n:"Oranges", k:"Fruit", tag:"Sweet", where:"Open field",
+ {id:"orange", c:"#ffe1c4", slug:"oranges", a:"yes", n:"Oranges", k:"Fruit", tag:"Sweet", where:"Open field",
   t:"Juicy oranges for juicing or snacking.",
   about:"Juicy oranges picked from our trees. Enjoy them fresh, squeeze them into juice or use them in baking.",
   uses:["Fresh juice","Snacking","Baking and marmalade"],
@@ -72,7 +72,7 @@ function card(p){
   const order = off
     ? `<a class="order ask" href="${wa(orderMsg(p))}" target="_blank" rel="noopener">Ask when it's back</a>`
     : `<a class="order" href="${wa(orderMsg(p))}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Make an order</a>`;
-  return `<article class="card${off ? " off" : ""}"><a class="lk ph" href="${url}" aria-label="${esc(p.n)} details"><img loading="lazy" src="${U(p.img)}" alt="${esc(p.alt)}"><span class="tag">${esc(p.tag)}</span></a><div class="bd"><div class="row"><span class="kicker" style="margin:0;font-size:13px">${esc(p.k)}</span><span class="av ${p.a}">${AV[p.a]}</span></div><a class="lk" href="${url}"><h3>${esc(p.n)} <span aria-hidden="true" style="font-size:.8em">→</span></h3></a><p>${esc(p.t)}</p><div class="add">${order}</div></div></article>`;
+  return `<article class="card${off ? " off" : ""}" style="--tile:${p.c||"#e6f8dc"}"><a class="lk ph" href="${url}" aria-label="${esc(p.n)} details"><img loading="lazy" src="${U(p.img)}" alt="${esc(p.alt)}"><span class="tag">${esc(p.tag)}</span></a><div class="bd"><div class="row"><span class="kicker" style="margin:0;font-size:13px">${esc(p.k)}</span><span class="av ${p.a}">${AV[p.a]}</span></div><a class="lk" href="${url}"><h3>${esc(p.n)} <span aria-hidden="true" style="font-size:.8em">→</span></h3></a><p>${esc(p.t)}</p><div class="add">${order}</div></div></article>`;
 }
 
 // Header and footer, injected into every page
